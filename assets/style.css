@@ -6,6 +6,10 @@
     --black: #000;
     --gray: #86868B;
     --gray-bg: #F2F2F2;
+    
+    --linkedin: #1877F2;
+    --credly: #FFB400;
+    --github: #333;
 }
 * {
     margin: 0;
@@ -17,7 +21,7 @@ html {
     overflow-x: hidden;
 }
 
-h2 {
+.section-title {
     font-family: 'Permanent marker';
     font-size: 2rem;
 }
@@ -42,7 +46,8 @@ nav {
     align-items: center;
     justify-content: space-between;
 }
-.navbar h2 {
+.navbar .logo-text {
+    font-family: 'Permanent marker';
     font-size: 1.5rem;
 }
 .nav-header .letter {
@@ -164,7 +169,6 @@ header {
     transform: translateX(-50%) translateY(-7px);
     white-space: nowrap;
     text-transform: uppercase;
-    letter-spacing: 1.25px;
 }
 
 .card-main {
@@ -182,13 +186,16 @@ header {
 .topics {
     flex-wrap: wrap;
     gap: 0.5rem;
+    list-style: none;
 }
-.topics p {
+.topics li {
     margin: 0;
     padding: 10px;
     border-radius: 10px;
     border: 0.5px solid var(--black);
     background-color: var(--white);
+    font-size: 0.9rem;
+    opacity: 0.9;
 }
 .topics .problem-solving i {
     color: purple;
@@ -221,34 +228,33 @@ header {
     justify-content: center;
     align-items: center;
     list-style: none;
+    gap: 1rem;
 }
-.socials-wrapper a {
-    all: unset;
-    border-radius: 50%;
-    margin: 10px;
-}
-.socials-wrapper .social-icon {
-    position: relative;
-    background: #ffffff;
-    border-radius: 50%;
-    padding: 15px;
+.social-icon a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
     width: 50px;
     height: 50px;
-    font-size: 18px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+    border-radius: 50%;
+    background: var(--white);
+    padding: 15px;
     box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+}
+.social-icon i {
+    font-size: 2rem;
 }
 .socials-wrapper .tooltip {
     position: absolute;
     top: 0;
     font-size: 14px;
-    background: #ffffff;
-    color: #ffffff;
+    background: var(--white);
+    color: var(--black);
     padding: 5px 8px;
     border-radius: 5px;
     box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
@@ -261,48 +267,57 @@ header {
     content: "";
     height: 8px;
     width: 8px;
-    background: #ffffff;
+    background: var(--white);
     bottom: -3px;
     left: 50%;
     transform: translate(-50%) rotate(45deg);
     transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
-.socials-wrapper .social-icon:hover .tooltip {
+.social-icon a:hover .tooltip {
     top: -45px;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
 }
-.socials-wrapper .social-icon:hover span,
-.socials-wrapper .social-icon:hover .tooltip {
+.social-icon a:hover i,
+.social-icon a:hover .tooltip {
     text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
 }
-.socials-wrapper .github {
-    border: 2px solid #333333;
+.social-icon a.linkedin {
+    border: 2px solid var(--linkedin);
 }
-.socials-wrapper .github:hover .social-icon,
-.socials-wrapper .github:hover .social-icon .tooltip,
-.socials-wrapper .github:hover .social-icon .tooltip::before {
-    background: #333333;
-    color: #ffffff;
+.social-icon a.linkedin i {
+    color: var(--linkedin);
 }
-.socials-wrapper .linkedin {
-    border: 2px solid #1877F2;
+.social-icon a.linkedin:hover {
+    background: var(--linkedin);
 }
-.socials-wrapper .linkedin i{
-    color: #1877F2;
+.social-icon a.linkedin:hover i {
+    color: var(--white);
 }
-.socials-wrapper .linkedin:hover i {
-    color: #ffffff;
+.social-icon a.credly {
+    border: 2px solid var(--credly);
 }
-.socials-wrapper .linkedin:hover .social-icon,
-.socials-wrapper .linkedin:hover .social-icon .tooltip,
-.socials-wrapper .linkedin:hover .social-icon .tooltip::before {
-    background: #1877F2;
-    color: #ffffff;
+.social-icon a.credly i {
+    color: var(--credly);
 }
-.social-icon i {
-    font-size: 2rem;
+.social-icon a.credly:hover {
+    background: var(--credly);
+}
+.social-icon a.credly:hover i {
+    color: var(--white);
+}
+.social-icon a.github {
+    border: 2px solid var(--github);
+}
+.social-icon a.github i {
+    color: var(--github);
+}
+.social-icon a.github:hover {
+    background: var(--github);
+}
+.social-icon a.github:hover i {
+    color: var(--white);
 }
 
 /* ---------------------- */
@@ -343,22 +358,22 @@ header {
 .experience-wrapper .row-2{
     justify-content: flex-end;
 }
-.experience-wrapper .row section{
+.experience-wrapper .row article{
     width: 100%;
     padding: 20px;
     border-radius: 5px;
     border: 4px solid var(--accent-color);
     position: relative;
-    background: #fff;
+    background: var(--white);
 }
 
-.row-1 section::before{
+.row-1 article::before{
     left: -7px;
 }
-.row-2 section::before{
+.row-2 article::before{
     left: -7px;
 }
-.row section .icon,
+.row article .icon,
 .center-line .scroll-icon{
     position: absolute;
     background: var(--white);
@@ -381,16 +396,16 @@ header {
 .center-line .scroll-icon i {
     vertical-align: middle;
 }
-.row-1 section .icon{
+.row-1 article .icon{
     top: 15px;
     left: -60px;
 }
-.row-2 section .icon{
+.row-2 article .icon{
     top: 15px;
     left: -60px;
 }
-.row section .job-details,
-.row section .bottom{
+.row article .job-details,
+.row article .bottom{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -400,14 +415,14 @@ header {
     font-size: 22px;
     font-weight: 700;
 }
-.row section .company-name {
+.row article .company-name {
     font-size: 0.9rem;
     color: var(--gray);
 }
-.row section .job-details span {
+.row article .job-details span {
     text-align: end;
 }
-.row section .description {
+.row article .description {
     padding: 0.9rem 0 0 1.25rem;
 }
 
@@ -450,28 +465,13 @@ header {
     font-size: 0.9rem;
     color: var(--blue);
 }
-.project .img {
+.project-img {
     width: 150px;
     height: 150px;
-    margin: 2rem 0 1rem;
+    object-fit: contain;
     border-radius: 50%;
     border: 1px solid var(--blue);
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-.project .tfg-img {
-    background-image: url("./Tfg.png");
-}
-.project .movie-app-img {
-    background-image: url("./MovieApp.png");
-    background-size: cover;
-}
-.project .cube-run-img {
-    background-image: url("./CubeRun.png");
-}
-.project .pca-img {
-    background-image: url("./PCA.png");
+    margin: 2rem 0 1rem;
 }
 .project p {
     margin-top: 1rem;
@@ -509,6 +509,7 @@ footer {
         display: block;
     }
 }
+
 @media (min-width: 768px) {
     .nav-links {
         gap: 3rem;
@@ -529,14 +530,14 @@ footer {
     .experience-wrapper .row {
         margin: 0;
     }
-    .experience-wrapper .row section {
+    .experience-wrapper .row article {
         width: calc(50% - 84px);
     }
-    .row-1 section::before{
+    .row-1 article::before{
       right: -7px;
       left: auto;
     }
-    .row-1 section .icon{
+    .row-1 article .icon{
       right: -60px;
       left: auto;
     }
@@ -545,7 +546,6 @@ footer {
         max-width: 85%;
     }
 }
-
 
 @media (min-width: 1024px) {
     .header-wrapper {

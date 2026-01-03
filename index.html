@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="Fabbeiru, Portfolio, HTML, CSS, JavaScript">
     <meta name="description" content="Fabbeiru's portfolio">
     <meta name="author" content="Fabbeiru">
-    <title>Fabbeiru</title>
+    <meta property="og:title" content="Fabbeiru | Computer Engineer">
+    <meta property="og:description" content="Portfolio of Fabián Beirutti, Computer Engineer">
+    <meta property="og:image" content="https://fabbeiru.github.io/Portfolio/assets/myLogo.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fabbeiru.github.io/Portfolio/">
+    <title>Fabbeiru | Computer Engineer</title>
 
     <link rel="icon" href="./assets/favicon.ico">
     <link rel="apple-touch-icon" href="./assets/myIcon.png"/>
@@ -23,17 +26,19 @@
         <div class="navbar">
             <div class="nav-header">
                 <a href="#" class="nav-item">
-                    <h2><span class="letter">F</span>AB<span class="letter">B</span>EIRU</h2>
+                    <span class="logo-text" aria-label="Fabbeiru Home">
+                        <span class="letter">F</span>AB<span class="letter">B</span>EIRU
+                    </span>
                 </a>
             </div>
             
             <div class="nav-links">
-                <a href="#experience" class="nav-item">
-                    <i class="fa-solid fa-address-card"></i>
+                <a href="#experience" class="nav-item" aria-label="Go to Experience section">
+                    <i class="fa-solid fa-address-card" aria-hidden="true"></i>
                     <span class="link-text">Experience</span>
                 </a>
-                <a href="#projects" class="nav-item">
-                    <i class="fa-solid fa-file-code"></i>
+                <a href="#projects" class="nav-item" aria-label="Go to Projects section">
+                    <i class="fa-solid fa-file-code" aria-hidden="true"></i>
                     <span class="link-text">Projects</span>
                 </a>
             </div>
@@ -47,53 +52,59 @@
                     <div class="card-cover"></div>
                     <img src="./assets/myLogo.png" alt="Fabbeiru's logo">
                     <h1 class="name">Fabián Beirutti</h1>
-                    <h2 class="profession">Computer Engineer</h2>
+                    <span class="profession">Computer Engineer</span>
                 </div>
-                <div class="card-main topics">
-                    <p class="teamwork">
+                <ul class="card-main topics">
+                    <li class="teamwork">
                         Teamwork
-                        <i class="fa-solid fa-users"></i>
-                    </p>
-                    <p class="problem-solving">
+                        <i class="fa-solid fa-users" aria-hidden="true"></i>
+                    </li>
+                    <li class="problem-solving">
                         Problem-solving
-                        <i class="fa-solid fa-puzzle-piece"></i>
-                    </p>
-                    <p class="science">
+                        <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
+                    </li>
+                    <li class="science">
                         Science 
-                        <i class="fa-brands fa-react"></i>
-                    </p>
-                    <p class="programming">
+                        <i class="fa-brands fa-react" aria-hidden="true"></i>
+                    </li>
+                    <li class="programming">
                         Programming
-                        <i class="fa-solid fa-code"></i>
-                    </p>
-                    <p class="detail-oriented">
+                        <i class="fa-solid fa-code" aria-hidden="true"></i>
+                    </li>
+                    <li class="detail-oriented">
                         Detail oriented
-                        <i class="fa-solid fa-eye"></i>
-                    </p>
-                    <p class="sports">
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    </li>
+                    <li class="sports">
                         Sports 
-                        <i>&#127923;</i>
-                    </p>
-                </div>
+                        <span aria-hidden="true">&#127923;</span>
+                    </li>
+                </ul>
             </div>
             <div class="about">
-                <h2>About Me</h2>
+                <h2 class="section-title">About Me</h2>
                 <p>Computer engineer passionate about teamwork and problem-solving. With a curious mind, I am always seeking to understand the "why" of things, enabling me to define better solutions and ideas.</p>
                 <p>Eager to take on new challenges that foster my continuous learning and contribute to my professional and personal development.</p>
                 <p>You can find me &#128270; using the links down below:</p>
                 <ul class="socials-wrapper">
-                    <a class="linkedin" href="https://www.linkedin.com/in/fabbeiru/" target="_blank" rel="noopener noreferrer">
-                        <li class="social-icon">
+                    <li class="social-icon">
+                        <a class="linkedin" href="https://www.linkedin.com/in/fabbeiru/" target="_blank" rel="noopener noreferrer" aria-label="Go to Fabbeiru's Linkedin profile">
+                            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                             <span class="tooltip">LinkedIn</span>
-                            <i class="fa-brands fa-linkedin"></i>
-                        </li>
-                    </a>
-                    <a class="github" href="https://github.com/Fabbeiru" target="_blank" rel="noopener noreferrer">
-                        <li class="social-icon">
+                        </a>
+                    </li>
+                    <li class="social-icon">
+                        <a class="credly" href="https://www.credly.com/users/fabbeiru" target="_blank" rel="noopener noreferrer" aria-label="Go to Fabbeiru's Credly profile">
+                            <i class="fa-solid fa-award" aria-hidden="true"></i>
+                            <span class="tooltip">Credly</span>
+                        </a>
+                    </li>
+                    <li class="social-icon">
+                        <a class="github" href="https://github.com/Fabbeiru" target="_blank" rel="noopener noreferrer" aria-label="Go to Fabbeiru's Github profile">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
                             <span class="tooltip">GitHub</span>
-                            <i class="fa-brands fa-github"></i>
-                        </li>
-                    </a>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -101,17 +112,35 @@
 
     <main>
         <section id="experience">
-            <h2>Experience</h2>
+            <h2 class="section-title">Experience</h2>
             <div class="experience-wrapper">
                 <div class="center-line">
-                    <a href="#experience" class="scroll-icon"><i class="fas fa-caret-up"></i></a>
+                    <a href="#experience" class="scroll-icon"><i class="fas fa-caret-up" aria-hidden="true"></i></a>
+                </div>
+                <div class="row row-2">
+                    <article style="--accent-color:#4CADAD" aria-label="Experience at IBM as Cloud Application Consultant">
+                        <i class="icon fa-solid fa-cloud" style="--accent-color:#4CADAD" aria-hidden="true"></i>
+                        <div class="job-details">
+                            <h3 class="title">Cloud Application Consultant</h3>
+                            <span>Sept. 2024 - Present</span>
+                        </div>
+                        <span class="company-name">IBM - Madrid, Spain</span>
+                        <ul class="description">
+                            <li>Worked as a developer on multiple applications and projects within a team-based environment.</li>
+                            <li>Acted as full-stack developer on several applications successfully deployed to production, currently under maintenance and continuous improvement.</li>
+                            <li>Took ownership of selected projects, becoming the main technical contact and point of communication with clients.</li>
+                            <li>Managed project planning and coordination tasks, ensuring timely delivery and alignment with client requirements.</li>
+                            <li>Progressively assumed a junior technical architect role, making architectural decisions and guiding development practices.</li>
+                            <li>Mentored and supported new team members and interns, contributing to their onboarding and technical growth.</li>
+                        </ul>
+                    </article>
                 </div>
                 <div class="row row-1">
-                    <section  style="--accent-color: #1B5F8C">
-                        <i class="icon fa-solid fa-cloud" style="--accent-color: #1B5F8C"></i>
+                    <article style="--accent-color: #1B5F8C" aria-label="Experience at IBM as Cloud Engineer intern">
+                        <i class="icon fa-solid fa-cogs" style="--accent-color: #1B5F8C" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Cloud Engineer intern</h3>
-                            <span>Sep. 2023 - Present</span>
+                            <span>Sept. 2023 - Sept. 2024</span>
                         </div>
                         <span class="company-name">IBM - Madrid, Spain</span>
                         <ul class="description">
@@ -120,11 +149,11 @@
                             <li>Developed Microsoft Power Apps Canvas applications to collect data from users.</li>
                             <li>Automated tasks and created custom reports and dashboards to present data (Excel macros, VBA, Pivot Tables).</li>
                         </ul>
-                    </section>
+                    </article>
                 </div>
                 <div class="row row-2">
-                    <section style="--accent-color:#4CADAD">
-                        <i class="icon fa-solid fa-laptop-code" style="--accent-color:#4CADAD"></i>
+                    <article style="--accent-color:#4CADAD" aria-label="Experience at Secret Source as Front-end developer intern">
+                        <i class="icon fa-solid fa-laptop-code" style="--accent-color:#4CADAD" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Front-end developer intern</h3>
                             <span>Feb. 2022 - Nov. 2022</span>
@@ -135,11 +164,11 @@
                             <li>Developed and tested user interface components using Storybook.</li>
                             <li>React.js, TypeScript, SCRUM, Kanban.</li>
                         </ul>
-                    </section>
+                    </article>
                 </div>
                 <div class="row row-1">
-                    <section style="--accent-color:#1B5F8C">
-                        <i class="icon fa-solid fa-house-laptop" style="--accent-color:#1B5F8C"></i>
+                    <article style="--accent-color:#1B5F8C" aria-label="Experience at Secret Source as Curricular internship">
+                        <i class="icon fa-solid fa-house-laptop" style="--accent-color:#1B5F8C" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Curricular internship</h3>
                             <span>Oct. 2021 - Jan. 2022</span>
@@ -149,11 +178,11 @@
                             <li>Developed a web application that classifies the content of a picture taken by the user.</li>
                             <li>Worked with React.js, TypeScript, Ruby on Rails and Python.</li>
                         </ul>
-                    </section>
+                    </article>
                 </div>
                 <div class="row row-2">
-                    <section style="--accent-color:#4CADAD">
-                        <i class="icon fa-solid fa-globe" style="--accent-color:#4CADAD"></i>
+                    <article style="--accent-color:#4CADAD" aria-label="Experience at Fábrica de Inconformistas as Web developer">
+                        <i class="icon fa-solid fa-globe" style="--accent-color:#4CADAD" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Web developer</h3>
                             <span>Jan. 2021 - Sept. 2021</span>
@@ -163,11 +192,11 @@
                             <li>Developed and maintained interactive courses for the online learning platform Smartly.</li>
                             <li>Worked with HTML, CSS, Bootstrap, JavaScript and PHP.</li>
                         </ul>
-                    </section>
+                    </article>
                 </div>
                 <div class="row row-1">
-                    <section style="--accent-color:#1B5F8C">
-                        <i class="icon fa-solid fa-graduation-cap" style="--accent-color:#1B5F8C"></i>
+                    <article style="--accent-color:#1B5F8C">
+                        <i class="icon fa-solid fa-graduation-cap" style="--accent-color:#1B5F8C" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Computer Engineering</h3>
                             <span>2017 - 2023</span>
@@ -176,40 +205,40 @@
                         <ul class="description">
                             <li>Minor in Computer Science.</li>
                         </ul>
-                    </section>
+                    </article>
                 </div>
             </div>
         </section>
         <section id="projects">
-            <h2>Projects</h2>
+            <h2 class="section-title">Projects</h2>
             <div class="projects-wrapper">
                 <div class="project tfg">
                     <h3 class="title">Robomap</h3>
                     <span>Python</span>
-                    <div class="img tfg-img"></div>
+                    <img class="project-img" src="./assets/Tfg.png" alt="Robomap project preview">
                     <p>Bachelor's dissertation about a robotic platform used in Indoor Positioning Systems or IPS.</p>
-                    <a href="https://github.com/Fabbeiru/TFG" target="_blank" rel="noopener noreferrer">See more</a>
+                    <a href="https://github.com/Fabbeiru/TFG" target="_blank" rel="noopener noreferrer" aria-label="Go to Robomap GitHub repository">See more</a>
                 </div>
                 <div class="project movie-app">
                     <h3 class="title">Movie App</h3>
                     <span>TypeScript</span>
-                    <div class="img movie-app-img"></div>
+                    <img class="project-img" src="./assets/MovieApp.png" alt="Movie App project preview">
                     <p>Search a movie by its title or imdbID and get some information about it.</p>
-                    <a href="https://github.com/Fabbeiru/MovieApp" target="_blank" rel="noopener noreferrer">See more</a>
+                    <a href="https://github.com/Fabbeiru/MovieApp" target="_blank" rel="noopener noreferrer" aria-label="Go to Movie App GitHub repository">See more</a>
                 </div>
                 <div class="project cube-run">
                     <h3 class="title">Cube Run</h3>
                     <span>Processing</span>
-                    <div class="img cube-run-img"></div>
+                    <img class="project-img" src="./assets/CubeRun.png" alt="Cube Run project preview">
                     <p>Multiplayer race game. Scale to the top before the other players!</p>
-                    <a href="https://github.com/Fabbeiru/CubeRun" target="_blank" rel="noopener noreferrer">See more</a>
+                    <a href="https://github.com/Fabbeiru/CubeRun" target="_blank" rel="noopener noreferrer" aria-label="Go to Cube Run GitHub repository">See more</a>
                 </div>
                 <div class="project pca">
                     <h3 class="title">PCA</h3>
                     <span>C++</span>
-                    <div class="img pca-img"></div>
+                    <img class="project-img" src="./assets/PCA.png" alt="PCA project preview">
                     <p>Implementation of Principal Component Analysis (PCA) using OpenMP and MKL.</p>
-                    <a href="https://github.com/Fabbeiru/PCA" target="_blank" rel="noopener noreferrer">See more</a>
+                    <a href="https://github.com/Fabbeiru/PCA" target="_blank" rel="noopener noreferrer" aria-label="Go to PCA GitHub repository">See more</a>
                 </div>
             </div>
         </section>
