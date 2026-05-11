@@ -22,7 +22,7 @@
 </head>
 <body translate="no">
 
-    <nav>
+    <nav aria-label="Main navigation">
         <div class="navbar">
             <div class="nav-header">
                 <a href="#" class="nav-item">
@@ -45,7 +45,7 @@
         </div> 
     </nav>
 
-    <header>
+    <header class="animate-fade">
         <div class="header-wrapper">
             <div class="card">
                 <div class="card-header">
@@ -110,7 +110,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content" role="main">
         <section id="experience">
             <h2 class="section-title">Experience</h2>
             <div class="experience-wrapper">
@@ -118,7 +118,7 @@
                     <a href="#experience" class="scroll-icon"><i class="fas fa-caret-up" aria-hidden="true"></i></a>
                 </div>
                 <div class="row row-2">
-                    <article style="--accent-color:#4CADAD" aria-label="Experience at IBM as Cloud Application Consultant">
+                    <article class="card" style="--accent-color:#4CADAD" aria-label="Experience at IBM as Cloud Application Consultant">
                         <i class="icon fa-solid fa-cloud" style="--accent-color:#4CADAD" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Cloud Application Consultant</h3>
@@ -136,7 +136,7 @@
                     </article>
                 </div>
                 <div class="row row-1">
-                    <article style="--accent-color: #1B5F8C" aria-label="Experience at IBM as Cloud Engineer intern">
+                    <article class="card" style="--accent-color: #1B5F8C" aria-label="Experience at IBM as Cloud Engineer intern">
                         <i class="icon fa-solid fa-cogs" style="--accent-color: #1B5F8C" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Cloud Engineer intern</h3>
@@ -152,7 +152,7 @@
                     </article>
                 </div>
                 <div class="row row-2">
-                    <article style="--accent-color:#4CADAD" aria-label="Experience at Secret Source as Front-end developer intern">
+                    <article class="card" style="--accent-color:#4CADAD" aria-label="Experience at Secret Source as Front-end developer intern">
                         <i class="icon fa-solid fa-laptop-code" style="--accent-color:#4CADAD" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Front-end developer intern</h3>
@@ -167,7 +167,7 @@
                     </article>
                 </div>
                 <div class="row row-1">
-                    <article style="--accent-color:#1B5F8C" aria-label="Experience at Secret Source as Curricular internship">
+                    <article class="card" style="--accent-color:#1B5F8C" aria-label="Experience at Secret Source as Curricular internship">
                         <i class="icon fa-solid fa-house-laptop" style="--accent-color:#1B5F8C" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Curricular internship</h3>
@@ -181,7 +181,7 @@
                     </article>
                 </div>
                 <div class="row row-2">
-                    <article style="--accent-color:#4CADAD" aria-label="Experience at Fábrica de Inconformistas as Web developer">
+                    <article class="card" style="--accent-color:#4CADAD" aria-label="Experience at Fábrica de Inconformistas as Web developer">
                         <i class="icon fa-solid fa-globe" style="--accent-color:#4CADAD" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Web developer</h3>
@@ -195,7 +195,7 @@
                     </article>
                 </div>
                 <div class="row row-1">
-                    <article style="--accent-color:#1B5F8C">
+                    <article class="card" style="--accent-color:#1B5F8C">
                         <i class="icon fa-solid fa-graduation-cap" style="--accent-color:#1B5F8C" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Computer Engineering</h3>
@@ -212,28 +212,28 @@
         <section id="projects">
             <h2 class="section-title">Projects</h2>
             <div class="projects-wrapper">
-                <div class="project tfg">
+                <div class="project tfg card">
                     <h3 class="title">Robomap</h3>
                     <span>Python</span>
                     <img class="project-img" src="./assets/Tfg.png" alt="Robomap project preview">
                     <p>Bachelor's dissertation about a robotic platform used in Indoor Positioning Systems or IPS.</p>
                     <a href="https://github.com/Fabbeiru/TFG" target="_blank" rel="noopener noreferrer" aria-label="Go to Robomap GitHub repository">See more</a>
                 </div>
-                <div class="project movie-app">
+                <div class="project movie-app card">
                     <h3 class="title">Movie App</h3>
                     <span>TypeScript</span>
                     <img class="project-img" src="./assets/MovieApp.png" alt="Movie App project preview">
                     <p>Search a movie by its title or imdbID and get some information about it.</p>
                     <a href="https://github.com/Fabbeiru/MovieApp" target="_blank" rel="noopener noreferrer" aria-label="Go to Movie App GitHub repository">See more</a>
                 </div>
-                <div class="project cube-run">
+                <div class="project cube-run card">
                     <h3 class="title">Cube Run</h3>
                     <span>Processing</span>
                     <img class="project-img" src="./assets/CubeRun.png" alt="Cube Run project preview">
                     <p>Multiplayer race game. Scale to the top before the other players!</p>
                     <a href="https://github.com/Fabbeiru/CubeRun" target="_blank" rel="noopener noreferrer" aria-label="Go to Cube Run GitHub repository">See more</a>
                 </div>
-                <div class="project pca">
+                <div class="project pca card">
                     <h3 class="title">PCA</h3>
                     <span>C++</span>
                     <img class="project-img" src="./assets/PCA.png" alt="PCA project preview">
@@ -243,10 +243,180 @@
             </div>
         </section>
     </main>
-    
+
+    <!-- Modal para proyectos -->
+    <div id="projectModal" class="modal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <img class="modal-project-img" id="modalProjectImg" src="" alt="Project preview">
+                <div class="modal-project-info">
+                    <h2 id="modalProjectTitle"></h2>
+                    <span id="modalProjectTech" class="modal-tech"></span>
+                    <p id="modalProjectDescription"></p>
+                    <div class="modal-details" id="modalDetails"></div>
+                    <a id="modalProjectLink" href="" target="_blank" rel="noopener noreferrer" class="modal-link">
+                        <i class="fas fa-external-link-alt"></i> View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer>
         <p>Designed and handcrafted with &#128170; by Fabbeiru.</p>
     </footer>
+
+    <script>
+        // Detectar la sección activa al hacer scroll
+        function updateActiveLink() {
+            const nav = document.querySelector('nav');
+            const sections = document.querySelectorAll('section[id]');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            // Añadir sombra a la navbar cuando hay scroll
+            if (scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === `#${current}`) {
+                    item.classList.add('active');
+                }
+            });
+        }
+        
+        // Animar elementos cuando entren en la vista
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.card');
+            const articles = document.querySelectorAll('article');
+            const projects = document.querySelectorAll('.project');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideUp 0.6s ease-out forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            [...cards, ...articles, ...projects].forEach(el => {
+                // Resetear la animación
+                el.style.animation = 'none';
+                el.style.opacity = '0';
+                observer.observe(el);
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveLink);
+        window.addEventListener('load', animateOnScroll);
+        updateActiveLink();
+        animateOnScroll();
+
+        // ==================== //
+        // Project Modal Logic //
+        // ==================== //
+
+        // Proyecto detalles ampliados
+        const projectDetails = {
+            tfg: {
+                title: 'Robomap',
+                tech: 'Python',
+                description: "Bachelor's dissertation about a robotic platform used in Indoor Positioning Systems or IPS. This project explores advanced techniques in robotics and localization.",
+                details: 'Features: ROS implementation • Real-time localization • Multiple sensor integration • SLAM algorithms',
+                link: 'https://github.com/Fabbeiru/TFG'
+            },
+            'movie-app': {
+                title: 'Movie App',
+                tech: 'TypeScript',
+                description: 'Search a movie by its title or imdbID and get comprehensive information about it. Built with modern technologies and a clean, intuitive interface.',
+                details: 'Features: IMDb API integration • Real-time search • Movie details display • Responsive design • Error handling',
+                link: 'https://github.com/Fabbeiru/MovieApp'
+            },
+            'cube-run': {
+                title: 'Cube Run',
+                tech: 'Processing',
+                description: 'Multiplayer race game where you scale to the top before the other players! A fun 3D game featuring competitive gameplay mechanics.',
+                details: 'Features: Multiplayer support • 3D graphics • Physics-based movement • Obstacle generation • Leaderboard system',
+                link: 'https://github.com/Fabbeiru/CubeRun'
+            },
+            pca: {
+                title: 'PCA',
+                tech: 'C++',
+                description: 'Implementation of Principal Component Analysis (PCA) using OpenMP and MKL. Optimized for parallel computing and high performance.',
+                details: 'Features: OpenMP parallelization • Intel MKL optimization • Dimensionality reduction • Performance benchmarking',
+                link: 'https://github.com/Fabbeiru/PCA'
+            }
+        };
+
+        const modal = document.getElementById('projectModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+        const projects = document.querySelectorAll('.project');
+
+        // Abrir modal al hacer click en un proyecto
+        projects.forEach(project => {
+            project.addEventListener('click', (e) => {
+                // Si hace click en el link, que no abra el modal
+                if (e.target.closest('a')) return;
+
+                const projectClass = Array.from(project.classList).find(cls => 
+                    cls !== 'project' && cls !== 'card'
+                );
+
+                const details = projectDetails[projectClass];
+                if (details) {
+                    document.getElementById('modalProjectTitle').textContent = details.title;
+                    document.getElementById('modalProjectTech').textContent = details.tech;
+                    document.getElementById('modalProjectDescription').textContent = details.description;
+                    document.getElementById('modalDetails').innerHTML = `<p><strong>Details:</strong> ${details.details}</p>`;
+                    document.getElementById('modalProjectLink').href = details.link;
+                    document.getElementById('modalProjectImg').src = project.querySelector('.project-img').src;
+                    document.getElementById('modalProjectImg').alt = details.title;
+
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        // Cerrar modal
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', closeModal);
+
+        // Cerrar modal con tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+    </script>
 
 </body>
 </html>
