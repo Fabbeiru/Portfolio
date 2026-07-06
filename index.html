@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Fabbeiru's portfolio">
     <meta name="author" content="Fabbeiru">
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self';
+        connect-src 'self';
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self';
+    ">
     <meta property="og:title" content="Fabbeiru | Computer Engineer">
     <meta property="og:description" content="Portfolio of Fabián Beirutti, Computer Engineer">
     <meta property="og:image" content="https://fabbeiru.github.io/Portfolio/assets/myLogo.png">
@@ -18,7 +29,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/7f09812f2d.js" crossorigin="anonymous"></script>
 </head>
 <body translate="no">
 
@@ -31,7 +41,6 @@
                     </span>
                 </a>
             </div>
-            
             <div class="nav-links">
                 <a href="#experience" class="nav-item" aria-label="Go to Experience section">
                     <i class="fa-solid fa-address-card" aria-hidden="true"></i>
@@ -41,8 +50,11 @@
                     <i class="fa-solid fa-file-code" aria-hidden="true"></i>
                     <span class="link-text">Projects</span>
                 </a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
             </div>
-        </div> 
+        </div>
     </nav>
 
     <header class="animate-fade">
@@ -63,27 +75,43 @@
                         Problem-solving
                         <i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i>
                     </li>
-                    <li class="science">
-                        Science 
-                        <i class="fa-brands fa-react" aria-hidden="true"></i>
-                    </li>
-                    <li class="programming">
-                        Programming
-                        <i class="fa-solid fa-code" aria-hidden="true"></i>
-                    </li>
                     <li class="detail-oriented">
                         Detail oriented
                         <i class="fa-solid fa-eye" aria-hidden="true"></i>
                     </li>
+                    <li class="skill-aws">
+                        AWS
+                        <i class="fa-brands fa-aws" aria-hidden="true"></i>
+                    </li>
+                    <li class="skill-mongodb">
+                        MongoDB
+                        <i class="fa-solid fa-database" aria-hidden="true"></i>
+                    </li>
+                    <li class="skill-java">
+                        Java
+                        <i class="fa-brands fa-java" aria-hidden="true"></i>
+                    </li>
+                    <li class="skill-springboot">
+                        Spring Boot
+                        <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                    </li>
+                    <li class="skill-git">
+                        Git
+                        <i class="fa-brands fa-git-alt" aria-hidden="true"></i>
+                    </li>
+                    <li class="skill-typescript">
+                        TypeScript
+                        <i class="fa-brands fa-typescript" aria-hidden="true"></i>
+                    </li>
                     <li class="sports">
-                        Sports 
+                        Sports
                         <span aria-hidden="true">&#127923;</span>
                     </li>
                 </ul>
             </div>
             <div class="about">
                 <h2 class="section-title">About Me</h2>
-                <p>Computer engineer passionate about teamwork and problem-solving. With a curious mind, I am always seeking to understand the "why" of things, enabling me to define better solutions and ideas.</p>
+                <p class="about-lead">Computer engineer passionate about teamwork and problem-solving. With a curious mind, I am always seeking to understand the "why" of things, enabling me to define better solutions and ideas.</p>
                 <p>Eager to take on new challenges that foster my continuous learning and contribute to my professional and personal development.</p>
                 <p>You can find me &#128270; using the links down below:</p>
                 <ul class="socials-wrapper">
@@ -110,19 +138,15 @@
         </div>
     </header>
 
-    <!-- Divider: white → gray -->
-    <div class="section-divider" aria-hidden="true">
-        <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-            <path d="M0,0 C360,48 1080,48 1440,0 L1440,48 L0,48 Z" fill="#F8FAFC"/>
-        </svg>
-    </div>
+    <!-- Divider: header → experience -->
+    <div class="section-divider section-divider--header-experience" aria-hidden="true"></div>
 
     <main id="main-content" role="main">
         <section id="experience">
             <h2 class="section-title">Experience</h2>
             <div class="experience-wrapper">
                 <div class="center-line">
-                    <a href="#experience" class="scroll-icon"><i class="fas fa-caret-up" aria-hidden="true"></i></a>
+                    <a href="#experience" class="scroll-icon"><i class="fa-solid fa-caret-up" aria-hidden="true"></i></a>
                 </div>
                 <div class="row row-2">
                     <article class="card" aria-label="Experience at IBM as Cloud Application Consultant">
@@ -160,22 +184,22 @@
                 </div>
                 <div class="row row-2">
                     <article class="card" aria-label="Experience at Secret Source as Front-end developer intern">
-                        <i class="icon fa-solid fa-laptop-code" aria-hidden="true"></i>
+                        <i class="icon fa-solid fa-desktop" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Front-end developer intern</h3>
                             <span>Feb. 2022 - Nov. 2022</span>
                         </div>
                         <span class="company-name">Secret Source - Las Palmas de Gran Canaria, Spain</span>
                         <ul class="description">
-                            <li>Mantained and developed an online platform that offers suppliers collaboration software and services.</li>
+                            <li>Maintained and developed an online platform that offers suppliers collaboration software and services.</li>
                             <li>Developed and tested user interface components using Storybook.</li>
                             <li>React.js, TypeScript, SCRUM, Kanban.</li>
                         </ul>
                     </article>
                 </div>
                 <div class="row row-1">
-                    <article class="card" aria-label="Experience at Secret Source as Curricular internship">
-                        <i class="icon fa-solid fa-house-laptop" aria-hidden="true"></i>
+                    <article class="card" aria-label="Curricular internship at Secret Source">
+                        <i class="icon fa-solid fa-rotate" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Curricular internship</h3>
                             <span>Oct. 2021 - Jan. 2022</span>
@@ -188,7 +212,7 @@
                     </article>
                 </div>
                 <div class="row row-2">
-                    <article class="card" aria-label="Experience at Fábrica de Inconformistas as Web developer">
+                    <article class="card" aria-label="Web developer at Fábrica de Inconformistas">
                         <i class="icon fa-solid fa-globe" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Web developer</h3>
@@ -202,7 +226,7 @@
                     </article>
                 </div>
                 <div class="row row-1">
-                    <article class="card">
+                    <article class="card" aria-label="Computer Engineering degree at ULPGC">
                         <i class="icon fa-solid fa-graduation-cap" aria-hidden="true"></i>
                         <div class="job-details">
                             <h3 class="title">Computer Engineering</h3>
@@ -217,65 +241,77 @@
             </div>
         </section>
 
-        <!-- Divider: gray → white -->
-        <div class="section-divider flip" aria-hidden="true">
-            <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                <path d="M0,0 C360,48 1080,48 1440,0 L1440,48 L0,48 Z" fill="#F8FAFC"/>
-            </svg>
-        </div>
+        <!-- Divider: experience → projects -->
+        <div class="section-divider section-divider--experience-projects" aria-hidden="true"></div>
 
         <section id="projects">
             <h2 class="section-title">Projects</h2>
             <div class="projects-wrapper">
-                <div class="project tfg card">
-                    <h3 class="title">Robomap</h3>
+                <div class="project" role="button" tabindex="0" aria-label="View Robomap project details"
+                     data-github="https://github.com/Fabbeiru/TFG"
+                     data-details="Features: ROS implementation • Real-time localization • Multiple sensor integration • SLAM algorithms">
+                    <h3>Robomap</h3>
                     <span>Python</span>
-                    <img class="project-img" src="./assets/Tfg.png" alt="Robomap project preview">
+                    <img class="project-img" src="./assets/tfg.png" alt="Robomap project screenshot">
                     <p>Bachelor's dissertation about a robotic platform used in Indoor Positioning Systems or IPS.</p>
-                    <a href="https://github.com/Fabbeiru/TFG" target="_blank" rel="noopener noreferrer" aria-label="Go to Robomap GitHub repository">See more</a>
+                    <button type="button" class="project-see-more">See more</button>
                 </div>
-                <div class="project movie-app card">
-                    <h3 class="title">Movie App</h3>
+                <div class="project" role="button" tabindex="0" aria-label="View Movie App project details"
+                     data-github="https://github.com/Fabbeiru/MovieApp"
+                     data-demo="https://fabbeiru.github.io/MovieApp/"
+                     data-details="Features: IMDb API integration • Real-time search • Movie details display • Responsive design • Error handling">
+                    <h3>Movie App</h3>
                     <span>TypeScript</span>
-                    <img class="project-img" src="./assets/MovieApp.png" alt="Movie App project preview">
+                    <img class="project-img" src="./assets/movieApp.png" alt="Movie App project screenshot">
                     <p>Search a movie by its title or imdbID and get some information about it.</p>
-                    <a href="https://github.com/Fabbeiru/MovieApp" target="_blank" rel="noopener noreferrer" aria-label="Go to Movie App GitHub repository">See more</a>
+                    <button type="button" class="project-see-more">See more</button>
                 </div>
-                <div class="project cube-run card">
-                    <h3 class="title">Cube Run</h3>
+                <div class="project" role="button" tabindex="0" aria-label="View Cube Run project details"
+                     data-github="https://github.com/Fabbeiru/CubeRun"
+                     data-details="Features: Multiplayer support • 3D graphics • Physics-based movement • Obstacle generation • Leaderboard system">
+                    <h3>Cube Run</h3>
                     <span>Processing</span>
-                    <img class="project-img" src="./assets/CubeRun.png" alt="Cube Run project preview">
+                    <img class="project-img" src="./assets/cubeRun.png" alt="Cube Run project screenshot">
                     <p>Multiplayer race game. Scale to the top before the other players!</p>
-                    <a href="https://github.com/Fabbeiru/CubeRun" target="_blank" rel="noopener noreferrer" aria-label="Go to Cube Run GitHub repository">See more</a>
+                    <button type="button" class="project-see-more">See more</button>
                 </div>
-                <div class="project pca card">
-                    <h3 class="title">PCA</h3>
+                <div class="project" role="button" tabindex="0" aria-label="View PCA project details"
+                     data-github="https://github.com/Fabbeiru/PCA"
+                     data-details="Features: OpenMP parallelization • Intel MKL optimization • Dimensionality reduction • Performance benchmarking">
+                    <h3>PCA</h3>
                     <span>C++</span>
-                    <img class="project-img" src="./assets/PCA.png" alt="PCA project preview">
+                    <img class="project-img" src="./assets/pca.png" alt="PCA project screenshot">
                     <p>Implementation of Principal Component Analysis (PCA) using OpenMP and MKL.</p>
-                    <a href="https://github.com/Fabbeiru/PCA" target="_blank" rel="noopener noreferrer" aria-label="Go to PCA GitHub repository">See more</a>
+                    <button type="button" class="project-see-more">See more</button>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Modal para proyectos -->
-    <div id="projectModal" class="modal">
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
         <div class="modal-overlay" id="modalOverlay"></div>
         <div class="modal-content">
             <button class="modal-close" id="modalClose" aria-label="Close modal">
-                <i class="fas fa-times"></i>
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
             <div class="modal-body">
-                <img class="modal-project-img" id="modalProjectImg" src="" alt="Project preview">
+                <img class="modal-project-img" id="modalProjectImg" src="" alt="">
                 <div class="modal-project-info">
                     <h2 id="modalProjectTitle"></h2>
-                    <span id="modalProjectTech" class="modal-tech"></span>
+                    <span class="modal-tech" id="modalProjectTech"></span>
                     <p id="modalProjectDescription"></p>
                     <div class="modal-details" id="modalDetails"></div>
-                    <a id="modalProjectLink" href="" target="_blank" rel="noopener noreferrer" class="modal-link">
-                        <i class="fas fa-external-link-alt"></i> View on GitHub
-                    </a>
+                    <div class="modal-links">
+                        <a class="modal-link" id="modalProjectLink" href="#" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            View on GitHub
+                        </a>
+                        <a class="modal-link modal-link-demo" id="modalProjectDemo" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            Live Demo
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -285,153 +321,7 @@
         <p>Designed and handcrafted with &#128170; by Fabbeiru.</p>
     </footer>
 
-    <script>
-        // Detectar la sección activa al hacer scroll
-        function updateActiveLink() {
-            const nav = document.querySelector('nav');
-            const sections = document.querySelectorAll('section[id]');
-            const navItems = document.querySelectorAll('.nav-item');
-            
-            // Añadir sombra a la navbar cuando hay scroll
-            if (scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-            
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= sectionTop - 200) {
-                    current = section.getAttribute('id');
-                }
-            });
-            
-            navItems.forEach(item => {
-                item.classList.remove('active');
-                if (item.getAttribute('href') === `#${current}`) {
-                    item.classList.add('active');
-                }
-            });
-        }
-        
-        // Animar elementos cuando entren en la vista
-        function animateOnScroll() {
-            const cards = document.querySelectorAll('.card');
-            const articles = document.querySelectorAll('article');
-            const projects = document.querySelectorAll('.project');
-            
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -100px 0px'
-            };
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.animation = 'slideUp 0.6s ease-out forwards';
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-            
-            [...cards, ...articles, ...projects].forEach(el => {
-                // Resetear la animación
-                el.style.animation = 'none';
-                el.style.opacity = '0';
-                observer.observe(el);
-            });
-        }
-        
-        window.addEventListener('scroll', updateActiveLink);
-        window.addEventListener('load', animateOnScroll);
-        updateActiveLink();
-        animateOnScroll();
-
-        // ==================== //
-        // Project Modal Logic //
-        // ==================== //
-
-        // Proyecto detalles ampliados
-        const projectDetails = {
-            tfg: {
-                title: 'Robomap',
-                tech: 'Python',
-                description: "Bachelor's dissertation about a robotic platform used in Indoor Positioning Systems or IPS. This project explores advanced techniques in robotics and localization.",
-                details: 'Features: ROS implementation • Real-time localization • Multiple sensor integration • SLAM algorithms',
-                link: 'https://github.com/Fabbeiru/TFG'
-            },
-            'movie-app': {
-                title: 'Movie App',
-                tech: 'TypeScript',
-                description: 'Search a movie by its title or imdbID and get comprehensive information about it. Built with modern technologies and a clean, intuitive interface.',
-                details: 'Features: IMDb API integration • Real-time search • Movie details display • Responsive design • Error handling',
-                link: 'https://github.com/Fabbeiru/MovieApp'
-            },
-            'cube-run': {
-                title: 'Cube Run',
-                tech: 'Processing',
-                description: 'Multiplayer race game where you scale to the top before the other players! A fun 3D game featuring competitive gameplay mechanics.',
-                details: 'Features: Multiplayer support • 3D graphics • Physics-based movement • Obstacle generation • Leaderboard system',
-                link: 'https://github.com/Fabbeiru/CubeRun'
-            },
-            pca: {
-                title: 'PCA',
-                tech: 'C++',
-                description: 'Implementation of Principal Component Analysis (PCA) using OpenMP and MKL. Optimized for parallel computing and high performance.',
-                details: 'Features: OpenMP parallelization • Intel MKL optimization • Dimensionality reduction • Performance benchmarking',
-                link: 'https://github.com/Fabbeiru/PCA'
-            }
-        };
-
-        const modal = document.getElementById('projectModal');
-        const modalOverlay = document.getElementById('modalOverlay');
-        const modalClose = document.getElementById('modalClose');
-        const projects = document.querySelectorAll('.project');
-
-        // Abrir modal al hacer click en un proyecto
-        projects.forEach(project => {
-            project.addEventListener('click', (e) => {
-                // Si hace click en el link, que no abra el modal
-                if (e.target.closest('a')) return;
-
-                const projectClass = Array.from(project.classList).find(cls => 
-                    cls !== 'project' && cls !== 'card'
-                );
-
-                const details = projectDetails[projectClass];
-                if (details) {
-                    document.getElementById('modalProjectTitle').textContent = details.title;
-                    document.getElementById('modalProjectTech').textContent = details.tech;
-                    document.getElementById('modalProjectDescription').textContent = details.description;
-                    document.getElementById('modalDetails').innerHTML = `<p><strong>Details:</strong> ${details.details}</p>`;
-                    document.getElementById('modalProjectLink').href = details.link;
-                    document.getElementById('modalProjectImg').src = project.querySelector('.project-img').src;
-                    document.getElementById('modalProjectImg').alt = details.title;
-
-                    modal.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                }
-            });
-        });
-
-        // Cerrar modal
-        function closeModal() {
-            modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-        }
-
-        modalClose.addEventListener('click', closeModal);
-        modalOverlay.addEventListener('click', closeModal);
-
-        // Cerrar modal con tecla Escape
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('active')) {
-                closeModal();
-            }
-        });
-    </script>
+    <script src="./assets/script.js" defer></script>
 
 </body>
 </html>
