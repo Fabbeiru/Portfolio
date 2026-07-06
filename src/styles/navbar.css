@@ -1,0 +1,123 @@
+/* ---------------- */
+/* ---- NAVBAR ---- */
+/* ---------------- */
+nav {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    position: sticky;
+    position: -webkit-sticky;
+    background: var(--color-dark);
+    box-shadow: 0 4px 12px rgba(28, 35, 51, 0.18);
+    z-index: 1;
+    transition: box-shadow 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+nav.scrolled {
+    box-shadow: 0 8px 24px rgba(28, 35, 51, 0.28);
+}
+.navbar {
+    width: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+}
+.navbar .logo-text {
+    font-family: 'Permanent Marker';
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    display: inline-block;
+    color: #ffffff;
+}
+
+.navbar .logo-text:hover {
+    transform: scale(1.05);
+}
+
+.navbar .logo-text:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+.nav-header .letter {
+    font-size: 2rem;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+.nav-links span {
+    display: none;
+}
+.nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 0.5rem;
+    color: #94A3B8;
+    text-decoration: none;
+    position: relative;
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-item:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: none;
+}
+
+.nav-item:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav-item:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.nav-item.active {
+    color: #ffffff;
+    background-color: rgba(59, 130, 196, 0.2);
+    font-weight: 600;
+}
+
+.nav-header .nav-item.active {
+    background-color: transparent;
+    color: inherit;
+}
+
+.theme-toggle {
+    background: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 99px;
+    color: #94A3B8;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+    margin-left: 0.5rem;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+}

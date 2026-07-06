@@ -1,0 +1,144 @@
+/* Sin box-sizing:border-box, cualquier elemento con width:100% + padding
+   (ej. .modal-project-img) termina midiendo más que su contenedor, porque
+   por defecto (content-box) el padding se suma aparte del width en vez de
+   incluirse dentro. Eso era la causa de fondo del scroll horizontal
+   fantasma en el modal. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+body {
+    background-color: var(--color-bg);
+    color: var(--color-dark);
+}
+
+/* === Animaciones === */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Respetar preferencias de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.section-title {
+    font-family: 'Permanent Marker';
+    font-size: 2.5rem;
+    color: var(--color-dark);
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* === Card reutilizable === */
+.card {
+    background: var(--color-white);
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 24px 0 rgba(59, 130, 196, 0.08);
+    padding: 1.5rem 1.25rem;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    border: 1px solid var(--color-border);
+    font-family: 'Nunito';
+    animation: slideUp 0.6s ease-out;
+    position: relative;
+}
+
+.card:hover {
+    box-shadow: 0 8px 32px 0 rgba(59, 130, 196, 0.16);
+    transform: translateY(-4px);
+}
+
+/* Card especial del header con foto */
+.header-wrapper .card {
+    width: 80%;
+    max-width: 515px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2.5rem;
+    background-color: var(--color-white);
+    border-radius: 5px;
+    /* Antes era un aro gris plano (0 0 0 8px rgba(0,0,0,.1)) que se veía
+       apagado en claro. En dark mode ya queda bien porque el override de
+       [data-theme="dark"] .card gana por orden de cascada; acá se cambia
+       el look del claro por una sombra tintada de azul, más acorde a la
+       paleta. */
+    box-shadow: 0 12px 32px rgba(59, 130, 196, 0.18);
+    overflow: hidden;
+    padding: 0;
+}
+
+/* Animaciones para elementos */
+.animate-fade {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+}
+
+.animate-slide-left {
+    animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-slide-right {
+    animation: slideInRight 0.6s ease-out;
+}

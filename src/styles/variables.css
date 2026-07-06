@@ -1,0 +1,49 @@
+:root {
+    font-size: 16px;
+    font-family: 'Nunito';
+    line-height: 1.6;
+
+    /* === Tipografía === */
+    --font-size-xs:   0.75rem;
+    --font-size-sm:   0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg:   1.125rem;
+    --font-size-xl:   1.5rem;
+    --font-size-2xl:  2rem;
+    --font-weight-regular: 400;
+    --font-weight-medium:  600;
+    --font-weight-bold:    700;
+
+    /* === Paleta B — Metalizado === */
+
+    /* Neutros */
+    --color-dark:        #1C2333;   /* navbar, footer, texto principal */
+    --color-bg:          #EEF3FA;   /* fondo de experience (sección 2) */
+    --color-white:       #ffffff;   /* fondos de cards, en todas las secciones */
+    /* Fondos en franjas alternadas A-B-A (no un color único por sección):
+       header y projects (1ra y 3ra) comparten --color-header-bg; experience
+       (2da, y cualquier 4ta que hubiera) usa --color-bg. */
+    --color-projects-bg: var(--color-header-bg);
+    --color-border:      #E2E8F0;   /* bordes suaves */
+    --color-text-muted:  #64748B;   /* textos secundarios, fechas */
+    --color-timeline:    #CBD5E1;   /* línea central del timeline */
+
+    /* Primario — azul acero */
+    --color-primary:      #3B82C4;
+    --color-primary-dark: #1D6FB8;
+
+    /* Acentos */
+    --color-accent-teal:   #0F766E; /* pills: Teamwork, Science, Programming */
+    --color-accent-indigo: #4F46E5; /* pills: Problem-solving, Detail oriented */
+    --color-accent-red:    #DC2626; /* pill: Sports */
+
+    /* Marcas sociales (sin cambios) */
+    --linkedin: #1877F2;
+    --credly:   #FFB400;
+    --github:   #1C2333;
+
+    /* Tono A de la franja alternada (header + projects). Más saturado que
+       --color-bg para que se note el contraste real entre franjas, sin
+       necesitar ningún truco visual en el borde entre secciones. */
+    --color-header-bg: #DCE7F3;
+}

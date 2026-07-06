@@ -1,0 +1,94 @@
+# Notas de aprendizaje del proyecto
+
+Documento vivo para repasar conceptos y decisiones a medida que el portfolio evoluciona.
+Se agrega a mano (o con ayuda de Claude) cuando aparece algo nuevo digno de recordar.
+
+## Índice
+- [Conceptos generales](#conceptos-generales)
+- [Decisiones de este proyecto](#decisiones-de-este-proyecto)
+
+---
+
+## Conceptos generales
+
+### `data-*` attributes (HTML)
+Atributos personalizados que se pueden poner en cualquier elemento HTML (`data-loquesea="valor"`).
+Son estándar desde HTML5; el navegador no les da ningún significado propio, son solo un lugar
+donde guardar datos de tu aplicación (leíbles desde CSS con `[data-x="y"]` o desde JS con
+`el.dataset.x`).
+
+### `prefers-color-scheme` vs. toggle manual con `data-theme`
+`prefers-color-scheme: dark` es una media query nativa que detecta si el sistema operativo del
+usuario está en modo oscuro. No permite que el usuario la anule manualmente ni que se recuerde
+su elección. Por eso los sitios con botón de dark/light mode combinan:
+`data-theme` (atributo propio) + JS (togglea el atributo) + `localStorage` (recuerda la elección
+entre visitas). Lo nativo detecta preferencia de sistema; lo custom da control manual persistente.
+
+### XSS (Cross-Site Scripting)
+Ocurre cuando un atacante logra que su propio JavaScript se ejecute dentro de una página, en el
+navegador de otro usuario, con los mismos privilegios que el código legítimo del sitio (puede leer
+cookies, robar sesiones, redirigir, etc.). Ejemplo clásico: un formulario de comentarios que
+inserta el texto del usuario sin filtrar vía `innerHTML` — si alguien escribe una etiqueta
+`<script>`, se ejecuta para todo el que vea ese comentario después.
+
+**Regla práctica:** evitar `innerHTML` con datos que no controlás vos al 100% (o incluso como
+hábito general), preferir `textContent` o construir el DOM con `createElement`.
+
+### Subresource Integrity (SRI)
+Atributo `integrity="sha384-..."` en un `<script>` o `<link>` que apunta a un archivo alojado en
+otro dominio. Es un hash del contenido exacto esperado; si el archivo descargado no coincide
+(CDN comprometido, ataque man-in-the-middle), el navegador se niega a usarlo.
+No aplica a recursos que se auto-actualizan del lado del proveedor (ej. Font Awesome Kit), porque
+el hash quedaría desactualizado constantemente. Tampoco hace falta en archivos que vos mismo
+empaquetás (bundle propio = mismo origen, sin necesidad de verificar integridad de terceros).
+
+### Content-Security-Policy (CSP)
+Lista blanca de orígenes permitidos para cargar scripts, estilos, imágenes, fuentes, etc. Se
+declara normalmente como header HTTP; en GitHub Pages (que no permite headers custom) se pone
+como `<meta http-equiv="Content-Security-Policy" content="...">` en el `<head>`. Es "defensa en
+profundidad": no evita que algo se inyecte, pero limita lo que ese algo puede hacer si el
+origen no está en la lista blanca.
+
+### Bundler / build step (esbuild)
+Herramienta que toma código fuente organizado en varios archivos (con `import`/`export` reales,
+o `@import` en CSS) y genera uno o pocos archivos finales optimizados para servir al navegador.
+Permite escribir el código dividido por dominio (legible, mantenible) sin pagar el costo de
+muchas peticiones HTTP en producción. No requiere adoptar un framework de UI (React/Vue) — es una
+capa de herramientas independiente del framework.
+
+### ES Modules (`import`/`export`) vs. scripts sueltos
+Cada archivo declara explícitamente qué expone (`export function algo() {}`) y qué necesita de
+otros archivos (`import { algo } from './otro.js'`). Contraste con la forma vieja (varios
+`<script>` sueltos compartiendo variables globales): con módulos, las dependencias entre archivos
+quedan explícitas y el bundler puede resolverlas y empaquetarlas en orden correcto automáticamente.
+
+---
+
+## Decisiones de este proyecto
+
+### Por qué separamos HTML/CSS/JS en `src/` + build step, y no solo múltiples `<link>`/`<script>`
+El JS estaba inline dentro de `index.html` (tedioso de mantener) y el CSS ya estaba en un único
+archivo de ~1500 líneas. La opción más simple —varios archivos sueltos con múltiples
+`<link>`/`<script>`— funciona, pero cada archivo extra es una petición HTTP adicional sin
+optimización. Elegimos introducir un build step con **esbuild** (un único dependency de
+desarrollo, sin necesidad de configurar nada complejo) para poder escribir el código dividido por
+dominio en `src/` y que se compile a los `assets/script.js` / `assets/style.css` que realmente
+sirve el sitio. Fuente de verdad = `src/`; lo que se publica = `assets/` (generado).
+
+### Por qué no usamos React/Vue/etc.
+El pedido era aprender buenas prácticas de organización y tooling, no adoptar un framework de UI.
+esbuild + ES modules + CSS con `@import` da la mayoría del beneficio de organización sin la
+complejidad de componentes, virtual DOM, JSX, estado reactivo, etc. — innecesario para un sitio
+mayormente estático.
+
+### Por qué GitHub Actions se dejó para después
+Se decidió primero dejar el código en buen estado (organización, legibilidad, seguridad básica)
+y recién después automatizar el build + deploy con un workflow de GitHub Actions. Evita mezclar
+"aprender a organizar código" con "aprender CI/CD" en el mismo paso.
+
+### `assets/script.js` y `assets/style.css` siguen versionados en git
+Aunque ahora son archivos *generados* (no se editan a mano), GitHub Pages sirve el repo tal cual
+está — no hay build en el servidor. Hasta que no exista el GitHub Action que compile
+automáticamente en cada push, estos archivos generados deben seguir commiteados y actualizados
+manualmente con `npm run build` antes de cada push, o el sitio publicado queda desactualizado o
+roto.

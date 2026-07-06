@@ -1,0 +1,20 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Fabbeiru's portfolio",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:js && npm run build:css",
+    "build:js": "esbuild src/scripts/main.js --bundle --outfile=assets/script.js",
+    "build:css": "esbuild src/styles/main.css --bundle --outfile=assets/style.css --loader:.woff2=file --loader:.woff=file --loader:.ttf=file --asset-names=fonts/[name]"
+  },
+  "keywords": [],
+  "author": "Fabbeiru",
+  "license": "ISC",
+  "devDependencies": {
+    "esbuild": "^0.28.1"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.0"
+  }
+}

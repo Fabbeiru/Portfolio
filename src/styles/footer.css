@@ -1,0 +1,11 @@
+/* ---------------- */
+/* ---- FOOTER ---- */
+/* ---------------- */
+footer {
+    margin: 0 auto;
+    padding: 1.13rem 0;
+    color: #94A3B8;
+    text-align: center;
+    font-size: 13px;
+    background-color: var(--color-dark);
+}

@@ -1,0 +1,151 @@
+/* -------------------------- */
+/* ---- PROJECTS SECTION ---- */
+/* -------------------------- */
+#projects {
+    width: 100%;
+    padding: 4rem 0;
+    margin-bottom: 0;
+    background-color: var(--color-projects-bg);
+}
+#projects h2 {
+    text-align: center;
+}
+
+/* Grid explícito de 2 columnas en vez de flex-wrap: con flex-wrap, 4
+   cards de ancho fijo terminaban cayendo 3-por-fila en pantallas anchas,
+   dejando una card huérfana sola en la fila de abajo. Como el modal ya da
+   el detalle completo, la card es solo una vista previa — 2 por fila es
+   suficiente y se ve prolijo a cualquier ancho. */
+.projects-wrapper {
+    width: 80%;
+    margin: 50px auto 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 2.5rem;
+}
+
+@media (min-width: 640px) {
+    .projects-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.projects-wrapper .project {
+    width: 100%;
+    max-width: 520px;
+    /* Sin min-height fijo: con las cards más anchas (grid de 2 columnas),
+       el texto envuelve en menos líneas y un alto fijo dejaba un hueco
+       vacío grande antes del botón. El grid igual estira todas las cards
+       de una misma fila a la altura de la más alta (comportamiento por
+       defecto), así que siguen alineadas entre sí sin desperdiciar espacio. */
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    border-radius: 1.25rem;
+    box-shadow: 0 2px 16px 0 rgba(59, 130, 196, 0.07);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-primary);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    transition: all 0.3s ease;
+    animation: slideUp 0.6s ease-out;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.projects-wrapper .project:hover {
+    box-shadow: 0 8px 28px 0 rgba(59, 130, 196, 0.14);
+    transform: translateY(-4px);
+    border-color: var(--color-border);
+    border-top-color: var(--color-primary-dark);
+}
+
+.project span {
+    font-size: 0.7rem;
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 0.75rem;
+    background-color: #E0EFFE;
+    padding: 3px 10px;
+    border-radius: 99px;
+}
+
+.project-img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    padding: 0.5rem;
+    margin: 0.5rem 0 1rem;
+    transition: transform 0.3s ease;
+}
+
+.projects-wrapper .project:hover .project-img {
+    transform: scale(1.05);
+}
+
+.project h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.project p {
+    margin-top: 0.5rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    flex-grow: 1;
+    /* Con las cards más anchas, un párrafo de 2 líneas centrado se lee peor
+       que alineado a la izquierda — el centrado tiene sentido para textos
+       cortos de una línea (título, tag), no para prosa. */
+    align-self: stretch;
+    text-align: left;
+}
+.project-see-more {
+    margin-top: auto;
+    padding: 0.55rem 1.4rem;
+    font-family: inherit;
+    color: var(--color-primary);
+    border-radius: 0.5rem;
+    background-color: transparent;
+    border: 1.5px solid var(--color-primary);
+    transition: all 0.25s ease;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.project-see-more:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(59, 130, 196, 0.25);
+}
+
+.project-see-more:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.project-see-more:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.project a:focus:not(:focus-visible) {
+    outline: none;
+}

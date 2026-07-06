@@ -1,0 +1,134 @@
+/* ========================== */
+/* ---- DARK MODE PALETTE --- */
+/* ========================== */
+[data-theme="dark"] {
+    --color-dark:         #E2E8F0;
+    --color-bg:           #0F1117;
+    --color-white:        #1C2333;
+    --color-border:       #2D3748;
+    --color-text-muted:   #94A3B8;
+    --color-timeline:     #2D3748;
+    --color-primary:      #60A5FA;
+    --color-primary-dark: #3B82F6;
+    --color-accent-teal:  #34D399;
+    --color-accent-indigo:#A78BFA;
+    --color-accent-red:   #F87171;
+    --color-header-bg:    #161B27;
+    /* Franjas alternadas A-B-A: projects (3ra sección) comparte fondo con
+       header (1ra), experience (2da) usa --color-bg. Igual que en claro. */
+    --color-projects-bg:  var(--color-header-bg);
+    /* GitHub light so icon is visible on dark bg */
+    --github:             #CBD5E1;
+}
+
+[data-theme="dark"] body {
+    background-color: var(--color-bg);
+    color: var(--color-dark);
+}
+
+[data-theme="dark"] nav {
+    background: #0A0D14;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] header {
+    background-color: var(--color-header-bg);
+}
+
+[data-theme="dark"] .card {
+    background: var(--color-white);
+    border-color: var(--color-border);
+    box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .card-cover {
+    background: linear-gradient(135deg, #0A0D14 0%, #161B27 60%, #1D3461 100%);
+}
+
+[data-theme="dark"] .topics li {
+    background-color: #0F1117;
+}
+
+[data-theme="dark"] .social-icon a {
+    background: var(--color-white);
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* GitHub border/icon uses the CSS variable so it auto-updates */
+[data-theme="dark"] .social-icon a.github {
+    border-color: var(--github);
+}
+[data-theme="dark"] .social-icon a.github i {
+    color: var(--github);
+}
+[data-theme="dark"] .social-icon a.github:hover {
+    background: var(--github);
+}
+[data-theme="dark"] .social-icon a.github:hover i {
+    color: #1C2333;
+}
+
+[data-theme="dark"] .experience-wrapper .row article {
+    background: var(--color-white);
+    border-color: var(--color-border);
+    border-left-color: var(--color-primary);
+}
+
+[data-theme="dark"] .experience-wrapper .row article:hover {
+    border-left-color: var(--color-primary-dark);
+}
+
+[data-theme="dark"] .row article .icon,
+[data-theme="dark"] .center-line .scroll-icon {
+    background: var(--color-white);
+    color: var(--color-primary);
+}
+
+[data-theme="dark"] .projects-wrapper .project {
+    background-color: var(--color-white);
+    border-color: var(--color-border);
+    border-top-color: var(--color-primary);
+}
+
+[data-theme="dark"] .project span {
+    background-color: rgba(96, 165, 250, 0.15);
+    color: var(--color-primary);
+}
+
+[data-theme="dark"] .project-img {
+    background-color: #0F1117;
+    border-color: var(--color-border);
+}
+
+[data-theme="dark"] footer {
+    background-color: #0A0D14;
+}
+
+[data-theme="dark"] .modal-content {
+    background-color: #1C2333;
+}
+
+[data-theme="dark"] .modal-project-img {
+    background-color: #0F1117;
+}
+
+[data-theme="dark"] .modal-details {
+    background-color: #0F1117;
+    border-left-color: var(--color-primary);
+}
+
+/* Smooth transition for theme switch */
+body,
+nav,
+header,
+.card,
+.topics li,
+.social-icon a,
+#experience,
+.experience-wrapper .row article,
+#projects,
+.projects-wrapper .project,
+footer,
+.modal-content {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+}

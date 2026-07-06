@@ -1,0 +1,340 @@
+/* ---------------- */
+/* ---- HEADER ---- */
+/* ---------------- */
+header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0;
+    background-color: var(--color-header-bg);
+}
+.header-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3rem;
+    padding: 3rem 1.5rem;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.card-cover {
+    width: 100%;
+    height: 160px;
+    position: absolute;
+    top: -10%;
+    left: 0;
+    background: linear-gradient(135deg, var(--color-dark) 0%, #2d3a52 60%, var(--color-primary-dark) 100%);
+}
+
+.card-cover::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--color-primary);
+    opacity: 0.7;
+}
+.card-header {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+.card-header img {
+    width: 6rem;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    /* Centrado dentro de la franja de color del cover (160px), no montado
+       sobre el borde con el blanco de abajo. */
+    transform: translateX(-50%) translateY(-96px);
+}
+
+.name {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateY(0px) translateX(-50%);
+    white-space: nowrap;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-dark);
+}
+.profession {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    position: absolute;
+    bottom: -10%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-7px);
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.card-main {
+    width: 90%;
+    margin-bottom: 2.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.25rem;
+}
+.card-main p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.topics {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.topics li {
+    margin: 0;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    border: 1.5px solid;
+    background-color: var(--color-white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.topics li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 196, 0.15);
+}
+
+/* Colores personalizados por categoría */
+.topics .teamwork {
+    border-color: var(--color-accent-teal);
+    color: var(--color-accent-teal);
+}
+
+.topics .teamwork i {
+    color: var(--color-accent-teal);
+}
+
+.topics .problem-solving {
+    border-color: var(--color-accent-indigo);
+    color: var(--color-accent-indigo);
+}
+
+.topics .problem-solving i {
+    color: var(--color-accent-indigo);
+}
+
+.topics .skill-aws,
+.topics .skill-springboot {
+    border-color: var(--color-accent-teal);
+    color: var(--color-accent-teal);
+}
+
+.topics .skill-aws i,
+.topics .skill-springboot i {
+    color: var(--color-accent-teal);
+}
+
+.topics .skill-java,
+.topics .skill-typescript {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.topics .skill-java i,
+.topics .skill-typescript i {
+    color: var(--color-primary);
+}
+
+.topics .skill-mongodb,
+.topics .skill-git {
+    border-color: var(--color-accent-indigo);
+    color: var(--color-accent-indigo);
+}
+
+.topics .skill-mongodb i,
+.topics .skill-git i {
+    color: var(--color-accent-indigo);
+}
+
+.topics .detail-oriented {
+    border-color: var(--color-accent-indigo);
+    color: var(--color-accent-indigo);
+}
+
+.topics .detail-oriented i {
+    color: var(--color-accent-indigo);
+}
+
+.topics .sports {
+    border-color: var(--color-accent-red);
+    color: var(--color-accent-red);
+}
+
+.topics .sports i {
+    color: var(--color-accent-red);
+    font-size: 0.95rem;
+}
+
+.about {
+    width: 90%;
+}
+.about h2 {
+    margin-top: 1rem;
+    text-align: center;
+    font-family: 'Permanent Marker';
+    font-size: var(--font-size-xl);
+    color: var(--color-dark);
+}
+.about h2, .about p {
+    margin-bottom: 1rem;
+}
+.about p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: 1.75;
+    /* Ancho máximo de lectura — sin esto, en pantallas anchas las líneas
+       se estiran demasiado y cansan la vista. */
+    max-width: 60ch;
+}
+
+/* Primera oración con un poco más de peso/color que el resto — da una
+   jerarquía de "titular + apoyo" en vez de un bloque de texto plano. */
+.about-lead {
+    color: var(--color-dark);
+    font-weight: var(--font-weight-medium);
+}
+
+.socials-wrapper {
+    padding: 0;
+    margin: 2.5rem 0 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    gap: 1rem;
+}
+.social-icon a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--color-white);
+    padding: 15px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    transform: translateY(0);
+}
+
+.social-icon a:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px rgba(59, 130, 196, 0.15);
+}
+
+.social-icon a:focus {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+    transform: translateY(-8px);
+}
+
+.social-icon a:focus:not(:focus-visible) {
+    outline: none;
+}
+.social-icon i {
+    font-size: 2rem;
+}
+.socials-wrapper .tooltip {
+    position: absolute;
+    top: 0;
+    font-size: 14px;
+    background: var(--color-white);
+    color: var(--color-dark);
+    padding: 5px 8px;
+    border-radius: 5px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.socials-wrapper .tooltip::before {
+    position: absolute;
+    content: "";
+    height: 8px;
+    width: 8px;
+    background: var(--color-white);
+    bottom: -3px;
+    left: 50%;
+    transform: translate(-50%) rotate(45deg);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.social-icon a:hover .tooltip {
+    top: -45px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.social-icon a:hover i,
+.social-icon a:hover .tooltip {
+    text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
+}
+.social-icon a.linkedin {
+    border: 2px solid var(--linkedin);
+}
+.social-icon a.linkedin i {
+    color: var(--linkedin);
+}
+.social-icon a.linkedin:hover {
+    background: var(--linkedin);
+}
+.social-icon a.linkedin:hover i {
+    color: var(--color-white);
+}
+.social-icon a.credly {
+    border: 2px solid var(--credly);
+}
+.social-icon a.credly i {
+    color: var(--credly);
+}
+.social-icon a.credly:hover {
+    background: var(--credly);
+}
+.social-icon a.credly:hover i {
+    color: var(--color-white);
+}
+.social-icon a.github {
+    border: 2px solid var(--github);
+}
+.social-icon a.github i {
+    color: var(--github);
+}
+.social-icon a.github:hover {
+    background: var(--github);
+}
+.social-icon a.github:hover i {
+    color: var(--color-white);
+}

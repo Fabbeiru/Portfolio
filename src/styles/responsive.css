@@ -1,0 +1,283 @@
+/* ----------------------- */
+/* ---- MEDIA QUERIES ---- */
+/* ----------------------- */
+
+/* Navbar compacto (íconos agrupados y separados del logo) de 0 a 639px —
+   todo el rango donde el texto de los links sigue oculto (ver el
+   min-width:640px más abajo). Antes esto solo pasaba hasta 511px; entre
+   512-639px el navbar caía a los valores por defecto (gap 2rem, 80% width)
+   y los íconos quedaban desparramados en vez de agrupados, a diferencia de
+   como se ve tanto debajo de 511px como arriba de 640px. */
+@media (max-width: 639px) {
+    .navbar {
+        width: 95%;
+        gap: 1rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .nav-item {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .nav-item i {
+        font-size: 1.2rem;
+    }
+}
+
+/* Móviles pequeños (< 512px) */
+@media (max-width: 511px) {
+    :root {
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .navbar .logo-text {
+        font-size: 1.25rem;
+    }
+
+    .header-wrapper {
+        padding: 2rem 1rem;
+        gap: 1.5rem;
+    }
+
+    .card {
+        padding: 1.5rem 1rem;
+        margin: 1rem 0;
+    }
+
+    /* La card de presentación es width:80% del header-wrapper por defecto
+       (base.css) — a este ancho de pantalla deja bastante margen sin usar
+       a los costados. Se ensancha puntualmente acá. */
+    .header-wrapper .card {
+        width: 92%;
+    }
+
+    .about {
+        width: 94%;
+    }
+
+    .topics {
+        gap: 0.35rem;
+    }
+
+    .topics li {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .socials-wrapper {
+        gap: 0.75rem;
+    }
+
+    .social-icon a {
+        width: 40px;
+        height: 40px;
+        padding: 10px;
+    }
+
+    .social-icon i {
+        font-size: 1.5rem;
+    }
+
+    #experience,
+    #projects {
+        padding: 2rem 0;
+    }
+
+    .projects-wrapper {
+        gap: 1.5rem;
+        max-width: 100%;
+    }
+
+    .projects-wrapper .project {
+        max-width: 100%;
+        padding: 1rem;
+    }
+
+    .project-img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .project-see-more {
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .row article {
+        padding: 1rem;
+        margin: 1rem 0;
+    }
+
+    .row article .icon {
+        width: 35px;
+        height: 35px;
+        line-height: 35px;
+        font-size: 14px;
+        left: -50px;
+    }
+
+    .title {
+        font-size: 1.25rem;
+    }
+}
+
+/* Entre 512-767px el header sigue en columna (ver nota de la query de
+   768px de abajo), y la card de presentación por defecto puede llegar a
+   515px de ancho — suficiente para que las pills quepan 3 por fila en vez
+   de 2. Se angosta la card en este rango puntual para que las pills
+   envuelvan de a 2, como en mobile. */
+@media (min-width: 512px) and (max-width: 767px) {
+    .header-wrapper .card {
+        max-width: 420px;
+    }
+}
+
+/* Tablets y dispositivos medianos (768px - 1023px).
+   Antes arrancaba en 512px, pero a esa altura "card" y "about" a 45% cada
+   uno (~230px) no alcanzan ni para que "Fabián Beirutti" entre en una
+   línea sin cortarse. Se sube a 768px, donde ya hay espacio real. Entre
+   512-767px el layout cae al stack vertical de mobile (columna completa),
+   que es más angosto pero no rompe nada. */
+/* Entre 512-1023px el ícono del timeline vuelve a su tamaño base (40px,
+   igual que en desktop) pero la fila conserva su margen normal (a
+   diferencia de 1024+, que lo saca) — el punto donde el primer ícono tapa
+   la línea es distinto al de mobile y al de desktop por esa combinación. */
+@media (min-width: 512px) and (max-width: 1023px) {
+    .experience-wrapper .center-line {
+        top: 98px;
+        height: calc(100% - 78px);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .header-wrapper {
+        flex-direction: row;
+        max-width: 90%;
+        padding: 3rem 0;
+        gap: 3rem;
+    }
+
+    .card {
+        width: 45%;
+        max-width: none;
+    }
+
+    .about {
+        width: 45%;
+        text-align: left;
+    }
+}
+
+/* Tablets grandes y escritorio (1024px+) */
+@media (min-width: 1024px) {
+    .header-wrapper {
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 4rem 2rem;
+    }
+
+    .header-wrapper {
+        gap: 5rem;
+    }
+
+    /* Experience timeline en medio. top/height distintos de los otros
+       rangos porque acá .row pierde su margin (ver más abajo), cambiando
+       dónde cae el primer ícono. */
+    .experience-wrapper .center-line {
+        left: 50%;
+        top: 68px;
+        height: calc(100% - 48px);
+    }
+
+    .experience-wrapper .row {
+        margin: 0;
+    }
+
+    .experience-wrapper .row article {
+        width: calc(50% - 90px);
+    }
+
+    .row-1 article::before {
+        right: -7px;
+        left: auto;
+    }
+
+    /* El artículo deja un hueco de 90px hasta el centro (50%) para la línea
+       central. El ícono mide 40px, así que para que su centro caiga
+       exactamente sobre la línea necesita un offset de 90 + 20 (mitad del
+       ícono) = 110px, no 60px — con 60px quedaba ~50px corrido hacia cada
+       lado según la fila.
+       Los dos lados no son 110px exactos porque el artículo tiene bordes
+       asimétricos (border-left: 3px vs border-right: 1px, ver más abajo en
+       este archivo) — el left/right del ícono se mide desde adentro de ese
+       borde, así que cada lado necesita un ajuste de 1px distinto. */
+    .row-1 article .icon {
+        right: -111px;
+        left: auto;
+    }
+
+    .row-2 article::before {
+        left: -7px;
+    }
+
+    .row-2 article .icon {
+        left: -113px;
+    }
+}
+
+/* Pantallas grandes (1440px+) */
+@media (min-width: 1440px) {
+    .header-wrapper {
+        max-width: 60%;
+    }
+
+    .experience-wrapper {
+        max-width: 85%;
+    }
+
+    .projects-wrapper {
+        max-width: 85%;
+    }
+}
+
+/* 640px y no 512px: a 512px el navbar ya "puede" mostrar texto según el
+   breakpoint de la tablet, pero no hay ancho real para logo + 2 links con
+   texto + el botón de tema — el botón queda empujado fuera de la pantalla
+   hasta que el viewport llega a ~600px. 640px da margen de sobra. */
+@media (min-width: 640px) {
+    .nav-links span {
+        display: block;
+    }
+}
+
+/* En 640-1023px el navbar se queda al 80% (el mismo ancho que en escritorio
+   grande), dejando un margen de 10% por lado que se lee como espacio muerto
+   entre el logo y los botones. Se acerca al borde (como ya pasa en mobile,
+   donde el navbar va al 95%) para que la separación logo/links se note
+   como algo intencional y no como aire de sobra. */
+@media (min-width: 640px) and (max-width: 1023px) {
+    .navbar {
+        width: 92%;
+    }
+
+    /* Mismo motivo que el ancho del navbar: el gap de 2rem por defecto entre
+       Experience/Projects/toggle hace que el grupo se vea "desparramado"
+       hacia el centro en vez de agrupado a la derecha, como sí pasa en
+       mobile con gap:1rem. Se ajusta para que se vea igual de agrupado. */
+    .nav-links {
+        gap: 1.25rem;
+    }
+}
