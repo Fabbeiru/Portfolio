@@ -8232,6 +8232,11 @@ header {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+@media (min-width: 1280px) {
+  .projects-wrapper {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 .projects-wrapper .project {
   width: 100%;
   max-width: 520px;
@@ -8270,6 +8275,11 @@ header {
   background-color: #E0EFFE;
   padding: 3px 10px;
   border-radius: 99px;
+}
+.project span.wip-badge {
+  color: #92400E;
+  background-color: #FEF3C7;
+  margin-top: -0.5rem;
 }
 .project-img {
   width: 150px;
@@ -8434,6 +8444,21 @@ footer {
   padding: 0.5rem 1rem;
   background-color: rgba(59, 130, 196, 0.1);
   border-radius: 0.5rem;
+}
+.modal-status {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #92400E;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 1.5rem 0.75rem;
+  padding: 0.5rem 1rem;
+  background-color: #FEF3C7;
+  border-radius: 0.5rem;
+}
+.modal-status[hidden] {
+  display: none;
 }
 .modal-project-info p {
   font-size: 0.9rem;
@@ -8791,6 +8816,14 @@ footer {
 [data-theme=dark] .project span {
   background-color: rgba(96, 165, 250, 0.15);
   color: var(--color-primary);
+}
+[data-theme=dark] .project span.wip-badge {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #FBBF24;
+}
+[data-theme=dark] .modal-status {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #FBBF24;
 }
 [data-theme=dark] .project-img {
   background-color: #0F1117;

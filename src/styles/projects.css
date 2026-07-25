@@ -11,11 +11,13 @@
     text-align: center;
 }
 
-/* Grid explícito de 2 columnas en vez de flex-wrap: con flex-wrap, 4
-   cards de ancho fijo terminaban cayendo 3-por-fila en pantallas anchas,
-   dejando una card huérfana sola en la fila de abajo. Como el modal ya da
-   el detalle completo, la card es solo una vista previa — 2 por fila es
-   suficiente y se ve prolijo a cualquier ancho. */
+/* Grid explícito en vez de flex-wrap: con flex-wrap, cards de ancho fijo
+   pueden caer en un número de columnas que deja una card huérfana sola en
+   la última fila según cuántos proyectos haya. Con grid se fija el número
+   de columnas a propósito por rango de ancho, sabiendo cuántas cards hay
+   (6 hoy: 2 columnas = 3 filas completas, 3 columnas = 2 filas completas,
+   ambas sin huérfanas). Como el modal ya da el detalle completo, la card
+   es solo una vista previa — no hace falta que sea enorme. */
 .projects-wrapper {
     width: 80%;
     margin: 50px auto 0;
@@ -28,6 +30,18 @@
 @media (min-width: 640px) {
     .projects-wrapper {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* A partir de 1280px hay margen de sobra para 3 columnas sin que cada card
+   quede angosta (a 1024-1279px, 3 columnas dejaría cards de ~250px, muy
+   apretadas para el padding e imagen que ya tienen). Con 6 proyectos, 3
+   columnas da 2 filas completas — igual de prolijo que 2 columnas, pero
+   aprovecha mejor el ancho en vez de dejar el layout más angosto que el
+   resto de las secciones (que sí usan el ancho completo en desktop). */
+@media (min-width: 1280px) {
+    .projects-wrapper {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
@@ -76,6 +90,15 @@
     background-color: #E0EFFE;
     padding: 3px 10px;
     border-radius: 99px;
+}
+
+/* Badge de estado, distinto del tag de tecnología (mismo tamaño/forma,
+   paleta ámbar en vez de azul) para que un proyecto sin demo/repo público
+   todavía no se lea como "roto" sino como "en desarrollo". */
+.project span.wip-badge {
+    color: #92400E;
+    background-color: #FEF3C7;
+    margin-top: -0.5rem;
 }
 
 .project-img {

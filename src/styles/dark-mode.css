@@ -95,6 +95,16 @@
     color: var(--color-primary);
 }
 
+[data-theme="dark"] .project span.wip-badge {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #FBBF24;
+}
+
+[data-theme="dark"] .modal-status {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #FBBF24;
+}
+
 [data-theme="dark"] .project-img {
     background-color: #0F1117;
     border-color: var(--color-border);

@@ -55,7 +55,7 @@
 
     /* La card de presentación es width:80% del header-wrapper por defecto
        (base.css) — a este ancho de pantalla deja bastante margen sin usar
-       a los costados. Se ensancha puntualmente acá. */
+       a los costados. Se ensancha puntualmente aquí. */
     .header-wrapper .card {
         width: 92%;
     }
@@ -194,7 +194,7 @@
     }
 
     /* Experience timeline en medio. top/height distintos de los otros
-       rangos porque acá .row pierde su margin (ver más abajo), cambiando
+       rangos porque aquí .row pierde su margin (ver más abajo), cambiando
        dónde cae el primer ícono. */
     .experience-wrapper .center-line {
         left: 50%;

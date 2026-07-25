@@ -5,8 +5,8 @@
   "private": true,
   "scripts": {
     "build": "npm run build:js && npm run build:css",
-    "build:js": "esbuild src/scripts/main.js --bundle --outfile=assets/script.js",
-    "build:css": "esbuild src/styles/main.css --bundle --outfile=assets/style.css --loader:.woff2=file --loader:.woff=file --loader:.ttf=file --asset-names=fonts/[name]"
+    "build:js": "esbuild src/scripts/main.js --bundle --outfile=build/script.js",
+    "build:css": "esbuild src/styles/main.css --bundle --outfile=build/style.css --loader:.woff2=file --loader:.woff=file --loader:.ttf=file --asset-names=fonts/[name]"
   },
   "keywords": [],
   "author": "Fabbeiru",

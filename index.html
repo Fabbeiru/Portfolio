@@ -25,7 +25,7 @@
 
     <link rel="icon" href="./assets/favicon.ico">
     <link rel="apple-touch-icon" href="./assets/myIcon.png"/>
-    <link rel="stylesheet" href="./assets/style.css">
+    <link rel="stylesheet" href="./build/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -247,13 +247,24 @@
         <section id="projects">
             <h2 class="section-title">Projects</h2>
             <div class="projects-wrapper">
-                <div class="project" role="button" tabindex="0" aria-label="View Robomap project details"
-                     data-github="https://github.com/Fabbeiru/TFG"
-                     data-details="Features: ROS implementation • Real-time localization • Multiple sensor integration • SLAM algorithms">
-                    <h3>Robomap</h3>
-                    <span>Python</span>
-                    <img class="project-img" src="./assets/tfg.png" alt="Robomap project screenshot">
-                    <p>Bachelor's dissertation about a robotic platform used in Indoor Positioning Systems or IPS.</p>
+                <div class="project" role="button" tabindex="0" aria-label="View Knowledge Wiki project details"
+                     data-github="https://github.com/Fabbeiru/my-knowledge-wiki"
+                     data-demo="https://fabbeiru.github.io/my-knowledge-wiki/"
+                     data-details="Features: Markdown-rendered notes • Full-text search • Type & tag filtering • Dark mode • Angular signals">
+                    <h3>Knowledge Wiki</h3>
+                    <span>Angular</span>
+                    <img class="project-img" src="./assets/knowledgeWiki.png" alt="Knowledge Wiki project screenshot">
+                    <p>Personal wiki to capture programming concepts as searchable notes, with tags, filters and dark mode.</p>
+                    <button type="button" class="project-see-more">See more</button>
+                </div>
+                <div class="project" role="button" tabindex="0" aria-label="View Bricksei project details"
+                     data-wip="true"
+                     data-details="Features: BrickLink & Rebrickable API integration • Set piece/price breakdown • Next.js + TypeScript + Tailwind • Currently in development">
+                    <h3>Bricksei</h3>
+                    <span>Next.js</span>
+                    <span class="wip-badge">Work in progress</span>
+                    <img class="project-img" src="./assets/bricksei.png" alt="Bricksei project screenshot">
+                    <p>Web app that looks up a LEGO® set's pricing and piece data to help decide whether it's worth more sold whole or parted out.</p>
                     <button type="button" class="project-see-more">See more</button>
                 </div>
                 <div class="project" role="button" tabindex="0" aria-label="View Movie App project details"
@@ -266,13 +277,13 @@
                     <p>Search a movie by its title or imdbID and get some information about it.</p>
                     <button type="button" class="project-see-more">See more</button>
                 </div>
-                <div class="project" role="button" tabindex="0" aria-label="View Cube Run project details"
-                     data-github="https://github.com/Fabbeiru/CubeRun"
-                     data-details="Features: Multiplayer support • 3D graphics • Physics-based movement • Obstacle generation • Leaderboard system">
-                    <h3>Cube Run</h3>
-                    <span>Processing</span>
-                    <img class="project-img" src="./assets/cubeRun.png" alt="Cube Run project screenshot">
-                    <p>Multiplayer race game. Scale to the top before the other players!</p>
+                <div class="project" role="button" tabindex="0" aria-label="View Robomap project details"
+                     data-github="https://github.com/Fabbeiru/TFG"
+                     data-details="Features: ROS implementation • Real-time localization • Multiple sensor integration • SLAM algorithms">
+                    <h3>Robomap</h3>
+                    <span>Python</span>
+                    <img class="project-img" src="./assets/tfg.png" alt="Robomap project screenshot">
+                    <p>Bachelor's dissertation about a robotic platform used in Indoor Positioning Systems or IPS.</p>
                     <button type="button" class="project-see-more">See more</button>
                 </div>
                 <div class="project" role="button" tabindex="0" aria-label="View PCA project details"
@@ -282,6 +293,15 @@
                     <span>C++</span>
                     <img class="project-img" src="./assets/pca.png" alt="PCA project screenshot">
                     <p>Implementation of Principal Component Analysis (PCA) using OpenMP and MKL.</p>
+                    <button type="button" class="project-see-more">See more</button>
+                </div>
+                <div class="project" role="button" tabindex="0" aria-label="View Cube Run project details"
+                     data-github="https://github.com/Fabbeiru/CubeRun"
+                     data-details="Features: Multiplayer support • 3D graphics • Physics-based movement • Obstacle generation • Leaderboard system">
+                    <h3>Cube Run</h3>
+                    <span>Processing</span>
+                    <img class="project-img" src="./assets/cubeRun.png" alt="Cube Run project screenshot">
+                    <p>Multiplayer race game. Scale to the top before the other players!</p>
                     <button type="button" class="project-see-more">See more</button>
                 </div>
             </div>
@@ -300,6 +320,7 @@
                 <div class="modal-project-info">
                     <h2 id="modalProjectTitle"></h2>
                     <span class="modal-tech" id="modalProjectTech"></span>
+                    <span class="modal-status" id="modalProjectStatus" hidden>Work in progress</span>
                     <p id="modalProjectDescription"></p>
                     <div class="modal-details" id="modalDetails"></div>
                     <div class="modal-links">
@@ -321,7 +342,7 @@
         <p>Designed and handcrafted with &#128170; by Fabbeiru.</p>
     </footer>
 
-    <script src="./assets/script.js" defer></script>
+    <script src="./build/script.js" defer></script>
 
 </body>
 </html>

@@ -82,6 +82,7 @@
     const modalClose = document.getElementById("modalClose");
     const modalTitle = document.getElementById("modalProjectTitle");
     const modalTech = document.getElementById("modalProjectTech");
+    const modalStatus = document.getElementById("modalProjectStatus");
     const modalDescription = document.getElementById("modalProjectDescription");
     const modalDetails = document.getElementById("modalDetails");
     const modalLink = document.getElementById("modalProjectLink");
@@ -105,13 +106,19 @@
       const tech = project.querySelector("span").textContent;
       const description = project.querySelector("p").textContent;
       const img = project.querySelector(".project-img").src;
-      const { github, demo, details } = project.dataset;
+      const { github, demo, details, wip } = project.dataset;
       modalTitle.textContent = title;
       modalTech.textContent = tech;
+      modalStatus.hidden = wip !== "true";
       modalDescription.textContent = description;
-      modalLink.href = github;
       modalImg.src = img;
       modalImg.alt = title;
+      if (github) {
+        modalLink.href = github;
+        modalLink.hidden = false;
+      } else {
+        modalLink.hidden = true;
+      }
       if (demo) {
         modalDemo.href = demo;
         modalDemo.hidden = false;

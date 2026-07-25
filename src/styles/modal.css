@@ -112,6 +112,23 @@
     border-radius: 0.5rem;
 }
 
+.modal-status {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: #92400E;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 1.5rem 0.75rem;
+    padding: 0.5rem 1rem;
+    background-color: #FEF3C7;
+    border-radius: 0.5rem;
+}
+
+.modal-status[hidden] {
+    display: none;
+}
+
 .modal-project-info p {
     font-size: 0.9rem;
     color: var(--color-text-muted);
