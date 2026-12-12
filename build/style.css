@@ -6215,6 +6215,24 @@
 .fa-ror {
   --fa:"\e8bd";
 }
+.fa-visual-studio {
+  --fa:"\e8be";
+}
+.fa-dolibarr {
+  --fa:"\e8bf";
+}
+.fa-obs-studio {
+  --fa:"\e8c0";
+}
+.fa-storybook {
+  --fa:"\e8c1";
+}
+.fa-a11y-project {
+  --fa:"\e8c2";
+}
+.fa-copilot {
+  --fa:"\e8c7";
+}
 .fa-square-twitter,
 .fa-twitter-square {
   --fa:"\f081";
@@ -7540,10 +7558,11 @@
   --color-projects-bg: var(--color-header-bg);
   --color-border: #E2E8F0;
   --color-divider: #C5D5E8;
-  --color-text-muted: #64748B;
+  --color-text-muted: #526175;
   --color-timeline: #CBD5E1;
   --color-primary: #3B82C4;
   --color-primary-dark: #1D6FB8;
+  --color-primary-text: #1A5F9E;
   --linkedin: #1877F2;
   --credly: #FFB400;
   --github: #1C2333;
@@ -7557,8 +7576,12 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
   overflow-x: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 section[id] {
   scroll-margin-top: 5rem;
@@ -8116,7 +8139,7 @@ header {
 }
 .row article .company-name {
   font-size: 0.85rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -8193,7 +8216,7 @@ header {
 }
 .project span {
   font-size: 0.75rem;
-  color: var(--color-primary-dark);
+  color: var(--color-primary-text);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -8242,7 +8265,7 @@ header {
   margin-top: auto;
   padding: 0.55rem 1.4rem;
   font-family: inherit;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   border-radius: 0.5rem;
   background-color: transparent;
   border: 1.5px solid var(--color-primary);
@@ -8253,7 +8276,7 @@ header {
   cursor: pointer;
 }
 .project-see-more:hover {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-text);
   color: var(--color-white);
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(59, 130, 196, 0.25);
@@ -8362,7 +8385,7 @@ footer {
 .modal-tech {
   display: inline-block;
   font-size: 0.85rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -8427,7 +8450,7 @@ footer {
   align-items: center;
   gap: 0.4rem;
   padding: 0.7rem 1.1rem;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-text);
   color: var(--color-white);
   border-radius: 0.5rem;
   text-decoration: none;
@@ -8444,11 +8467,11 @@ footer {
 }
 .modal-link-demo {
   background-color: transparent;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   border: 1.5px solid var(--color-primary);
 }
 .modal-link-demo:hover {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-text);
   color: var(--color-white);
 }
 @media (max-width: 767px) {
@@ -8673,6 +8696,7 @@ footer {
   --color-timeline: #2D3748;
   --color-primary: #60A5FA;
   --color-primary-dark: #3B82F6;
+  --color-primary-text: #60A5FA;
   --color-header-bg: #161B27;
   --color-projects-bg: var(--color-header-bg);
   --github: #CBD5E1;
@@ -8792,7 +8816,7 @@ footer,
 @fortawesome/fontawesome-free/css/solid.min.css:
 @fortawesome/fontawesome-free/css/brands.min.css:
   (*!
-   * Font Awesome Free 7.3.0 by @fontawesome - https://fontawesome.com
+   * Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com
    * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
    * Copyright 2026 Fonticons, Inc.
    *)

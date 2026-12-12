@@ -82,7 +82,7 @@
 
 .project span {
     font-size: 0.75rem;
-    color: var(--color-primary-dark);
+    color: var(--color-primary-text);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.6px;
@@ -142,7 +142,7 @@
     margin-top: auto;
     padding: 0.55rem 1.4rem;
     font-family: inherit;
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     border-radius: 0.5rem;
     background-color: transparent;
     border: 1.5px solid var(--color-primary);
@@ -154,7 +154,7 @@
 }
 
 .project-see-more:hover {
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-text);
     color: var(--color-white);
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(59, 130, 196, 0.25);

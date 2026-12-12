@@ -135,7 +135,7 @@
 }
 .row article .company-name {
     font-size: 0.85rem;
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.6px;

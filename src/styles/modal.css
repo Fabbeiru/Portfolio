@@ -102,7 +102,7 @@
 .modal-tech {
     display: inline-block;
     font-size: 0.85rem;
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -177,7 +177,7 @@
     align-items: center;
     gap: 0.4rem;
     padding: 0.7rem 1.1rem;
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-text);
     color: var(--color-white);
     border-radius: 0.5rem;
     text-decoration: none;
@@ -197,12 +197,12 @@
 
 .modal-link-demo {
     background-color: transparent;
-    color: var(--color-primary);
+    color: var(--color-primary-text);
     border: 1.5px solid var(--color-primary);
 }
 
 .modal-link-demo:hover {
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-text);
     color: var(--color-white);
 }
 

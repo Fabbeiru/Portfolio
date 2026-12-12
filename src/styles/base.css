@@ -10,8 +10,14 @@
 }
 
 html {
-    scroll-behavior: smooth;
     overflow-x: hidden;
+}
+
+/* Desplazamiento suave solo si el usuario no pidió reducir movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 /* La navbar es fija: sin esto, al saltar a #experience o #projects el

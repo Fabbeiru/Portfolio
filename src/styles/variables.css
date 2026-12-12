@@ -26,12 +26,17 @@
     --color-projects-bg: var(--color-header-bg);
     --color-border:      #E2E8F0;   /* bordes suaves */
     --color-divider:     #C5D5E8;   /* línea entre secciones */
-    --color-text-muted:  #64748B;   /* textos secundarios, fechas */
+    /* #526175 y no #64748B: con el gris anterior los textos secundarios no
+       llegaban al contraste mínimo (4.5:1) sobre el fondo azulado del header. */
+    --color-text-muted:  #526175;   /* textos secundarios, fechas */
     --color-timeline:    #CBD5E1;   /* línea central del timeline */
 
     /* Primario — azul acero */
     --color-primary:      #3B82C4;
     --color-primary-dark: #1D6FB8;
+    /* Azul para TEXTO (o fondo detrás de texto blanco): #3B82C4 sobre blanco
+       da 4.06:1, por debajo del mínimo de 4.5:1. Este da ~6.6:1. */
+    --color-primary-text: #1A5F9E;
 
     /* Marcas sociales (sin cambios) */
     --linkedin: #1877F2;

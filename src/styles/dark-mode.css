@@ -11,6 +11,7 @@
     --color-timeline:     #2D3748;
     --color-primary:      #60A5FA;
     --color-primary-dark: #3B82F6;
+    --color-primary-text: #60A5FA;
     --color-header-bg:    #161B27;
     /* Franjas alternadas A-B-A: projects (3ra sección) comparte fondo con
        header (1ra), experience (2da) usa --color-bg. Igual que en claro. */
