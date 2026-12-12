@@ -226,11 +226,6 @@
         width: calc(50% - 90px);
     }
 
-    .row-1 article::before {
-        right: -7px;
-        left: auto;
-    }
-
     /* El artículo deja un hueco de 90px hasta el centro (50%) para la línea
        central. El ícono mide 40px, así que para que su centro caiga
        exactamente sobre la línea necesita un offset de 90 + 20 (mitad del
@@ -243,10 +238,6 @@
     .row-1 article .icon {
         right: -111px;
         left: auto;
-    }
-
-    .row-2 article::before {
-        left: -7px;
     }
 
     .row-2 article .icon {

@@ -117,8 +117,7 @@
     top: 15px;
     left: -60px;
 }
-.row article .job-details,
-.row article .bottom{
+.row article .job-details{
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;

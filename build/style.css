@@ -7544,9 +7544,6 @@
   --color-timeline: #CBD5E1;
   --color-primary: #3B82C4;
   --color-primary-dark: #1D6FB8;
-  --color-accent-teal: #0F766E;
-  --color-accent-indigo: #4F46E5;
-  --color-accent-red: #DC2626;
   --linkedin: #1877F2;
   --credly: #FFB400;
   --github: #1C2333;
@@ -7586,34 +7583,6 @@ body {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -7663,15 +7632,6 @@ body {
 }
 .animate-fade {
   animation: fadeIn 0.8s ease-out;
-}
-.animate-slide-up {
-  animation: slideUp 0.6s ease-out;
-}
-.animate-slide-left {
-  animation: slideInLeft 0.6s ease-out;
-}
-.animate-slide-right {
-  animation: slideInRight 0.6s ease-out;
 }
 
 /* src/styles/navbar.css */
@@ -8138,8 +8098,7 @@ header {
   top: 15px;
   left: -60px;
 }
-.row article .job-details,
-.row article .bottom {
+.row article .job-details {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -8670,16 +8629,9 @@ footer {
   .experience-wrapper .row article {
     width: calc(50% - 90px);
   }
-  .row-1 article::before {
-    right: -7px;
-    left: auto;
-  }
   .row-1 article .icon {
     right: -111px;
     left: auto;
-  }
-  .row-2 article::before {
-    left: -7px;
   }
   .row-2 article .icon {
     left: -113px;
@@ -8721,9 +8673,6 @@ footer {
   --color-timeline: #2D3748;
   --color-primary: #60A5FA;
   --color-primary-dark: #3B82F6;
-  --color-accent-teal: #34D399;
-  --color-accent-indigo:#A78BFA;
-  --color-accent-red: #F87171;
   --color-header-bg: #161B27;
   --color-projects-bg: var(--color-header-bg);
   --github: #CBD5E1;
