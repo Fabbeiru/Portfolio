@@ -130,7 +130,7 @@
 }
 
 .modal-project-info p {
-    font-size: 0.9rem;
+    font-size: 1rem;
     color: var(--color-text-muted);
     line-height: 1.75;
     margin-bottom: 1.25rem;
@@ -155,7 +155,7 @@
 }
 
 .modal-details li {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: var(--color-text-muted);
     line-height: 1.6;
     margin: 0.25rem 0;

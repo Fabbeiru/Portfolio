@@ -8049,22 +8049,25 @@ header {
 }
 .experience-wrapper {
   width: 80%;
-  margin: 50px auto;
+  margin: 0.5rem auto 50px;
   padding-top: 1.5rem;
   position: relative;
 }
 .experience-wrapper .center-line {
   position: absolute;
-  height: calc(100% - 66px);
+  height: calc(100% - 50px);
   width: 4px;
   background: var(--color-timeline);
   left: 24px;
-  top: 86px;
+  top: 70px;
   transform: translateX(-50%);
 }
 .experience-wrapper .row {
   display: flex;
   margin: 30px 0 3px 60px;
+}
+.experience-wrapper .center-line + .row {
+  margin-top: 0;
 }
 .experience-wrapper .row-1 {
   justify-content: flex-start;
@@ -8146,13 +8149,13 @@ header {
   margin-bottom: 0.25rem;
 }
 .title {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--color-dark);
   margin-bottom: 0.25rem;
 }
 .row article .company-name {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--color-primary);
   font-weight: 600;
   text-transform: uppercase;
@@ -8160,14 +8163,14 @@ header {
 }
 .row article .job-details span {
   text-align: end;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
   font-style: italic;
   white-space: nowrap;
 }
 .row article .description {
   padding: 1rem 0 0 1.25rem;
-  font-size: 0.88rem;
+  font-size: 1rem;
   color: var(--color-text-muted);
   line-height: 1.65;
 }
@@ -8229,7 +8232,7 @@ header {
   border-top-color: var(--color-primary-dark);
 }
 .project span {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--color-primary-dark);
   font-weight: 700;
   text-transform: uppercase;
@@ -8259,7 +8262,7 @@ header {
   transform: scale(1.05);
 }
 .project h3 {
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--color-dark);
   margin-bottom: 0.5rem;
@@ -8268,7 +8271,7 @@ header {
 .project p {
   margin-top: 0.5rem;
   margin-bottom: 1.25rem;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--color-text-muted);
   line-height: 1.65;
   flex-grow: 1;
@@ -8312,7 +8315,7 @@ footer {
   padding: 1.13rem 0;
   color: #94A3B8;
   text-align: center;
-  font-size: 13px;
+  font-size: 0.875rem;
   background-color: var(--color-dark);
 }
 
@@ -8424,7 +8427,7 @@ footer {
   display: none;
 }
 .modal-project-info p {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--color-text-muted);
   line-height: 1.75;
   margin-bottom: 1.25rem;
@@ -8445,7 +8448,7 @@ footer {
   padding-left: 1.1rem;
 }
 .modal-details li {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--color-text-muted);
   line-height: 1.6;
   margin: 0.25rem 0;
@@ -8516,11 +8519,15 @@ footer {
 /* src/styles/responsive.css */
 @media (max-width: 639px) {
   .navbar {
-    width: 95%;
-    gap: 1rem;
+    width: 100%;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
   }
   .nav-links {
-    gap: 1rem;
+    gap: 0.25rem;
+  }
+  .theme-toggle {
+    margin-left: 0.25rem;
   }
   .nav-item {
     padding: 0.3rem 0.6rem;
@@ -8539,10 +8546,18 @@ footer {
     line-height: 1;
   }
 }
-@media (max-width: 511px) {
-  :root {
-    font-size: 14px;
+@media (max-width: 359px) {
+  .navbar .logo-text {
+    font-size: 1.1rem;
   }
+  .nav-header .letter {
+    font-size: 1.6rem;
+  }
+  .nav-links .nav-item {
+    padding: 0.3rem 0.4rem;
+  }
+}
+@media (max-width: 511px) {
   .section-title {
     font-size: 1.75rem;
     margin-bottom: 1.5rem;
@@ -8612,8 +8627,8 @@ footer {
 }
 @media (min-width: 512px) and (max-width: 1023px) {
   .experience-wrapper .center-line {
-    top: 98px;
-    height: calc(100% - 78px);
+    top: 68px;
+    height: calc(100% - 48px);
   }
 }
 @media (min-width: 768px) and (max-width: 1023px) {

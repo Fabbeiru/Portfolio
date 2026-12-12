@@ -9,13 +9,20 @@
    y los íconos quedaban desparramados en vez de agrupados, a diferencia de
    como se ve tanto debajo de 511px como arriba de 640px. */
 @media (max-width: 639px) {
+    /* Sin el padding lateral de 2rem de escritorio: en móvil empujaba el
+       botón de tema fuera de la pantalla. */
     .navbar {
-        width: 95%;
-        gap: 1rem;
+        width: 100%;
+        gap: 0.5rem;
+        padding: 0 0.75rem;
     }
 
     .nav-links {
-        gap: 1rem;
+        gap: 0.25rem;
+    }
+
+    .theme-toggle {
+        margin-left: 0.25rem;
     }
 
     .nav-item {
@@ -41,11 +48,26 @@
     }
 }
 
+/* Móviles muy estrechos (< 360px, p. ej. 320px): logo y enlaces un poco
+   más compactos para que el botón de tema no se salga de la pantalla. */
+@media (max-width: 359px) {
+    .navbar .logo-text {
+        font-size: 1.1rem;
+    }
+
+    .nav-header .letter {
+        font-size: 1.6rem;
+    }
+
+    .nav-links .nav-item {
+        padding: 0.3rem 0.4rem;
+    }
+}
+
 /* Móviles pequeños (< 512px) */
 @media (max-width: 511px) {
-    :root {
-        font-size: 14px;
-    }
+    /* Antes se bajaba la raíz a 14px aquí, lo que encogía TODO el texto en
+       móvil (viñetas a ~12px). Se deja en 16px para que se lea bien. */
 
     .section-title {
         font-size: 1.75rem;
@@ -143,8 +165,8 @@
    la línea es distinto al de mobile y al de desktop por esa combinación. */
 @media (min-width: 512px) and (max-width: 1023px) {
     .experience-wrapper .center-line {
-        top: 98px;
-        height: calc(100% - 78px);
+        top: 68px;
+        height: calc(100% - 48px);
     }
 }
 

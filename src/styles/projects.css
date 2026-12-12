@@ -81,7 +81,7 @@
 }
 
 .project span {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: var(--color-primary-dark);
     font-weight: 700;
     text-transform: uppercase;
@@ -118,7 +118,7 @@
 }
 
 .project h3 {
-    font-size: 1rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--color-dark);
     margin-bottom: 0.5rem;
@@ -128,7 +128,7 @@
 .project p {
     margin-top: 0.5rem;
     margin-bottom: 1.25rem;
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     color: var(--color-text-muted);
     line-height: 1.65;
     flex-grow: 1;
