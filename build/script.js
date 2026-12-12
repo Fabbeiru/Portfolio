@@ -3,11 +3,16 @@
   function initTheme() {
     const themeToggle = document.getElementById("themeToggle");
     const themeIcon = themeToggle.querySelector("i");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const savedTheme = localStorage.getItem("theme") || (prefersDark ? "dark" : "light");
-    function setTheme(theme) {
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+    function hasSavedChoice() {
+      try {
+        return localStorage.getItem("theme") !== null;
+      } catch {
+        return false;
+      }
+    }
+    function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("theme", theme);
       if (theme === "dark") {
         themeIcon.className = "fa-solid fa-sun";
         themeToggle.setAttribute("aria-label", "Switch to light mode");
@@ -16,44 +21,61 @@
         themeToggle.setAttribute("aria-label", "Switch to dark mode");
       }
     }
-    setTheme(savedTheme);
+    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
     themeToggle.addEventListener("click", () => {
-      const current = document.documentElement.getAttribute("data-theme");
-      setTheme(current === "dark" ? "light" : "dark");
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+      }
+    });
+    systemDark.addEventListener("change", (e) => {
+      if (!hasSavedChoice()) {
+        applyTheme(e.matches ? "dark" : "light");
+      }
     });
   }
 
   // src/scripts/nav.js
   function initNav() {
+    const nav = document.querySelector("nav");
+    const sections = document.querySelectorAll("section[id]");
+    const navItems = document.querySelectorAll(".nav-item");
+    let ticking = false;
     function updateActiveLink() {
-      const nav = document.querySelector("nav");
-      const sections = document.querySelectorAll("section[id]");
-      const navItems = document.querySelectorAll(".nav-item");
-      if (window.scrollY > 50) {
-        nav.classList.add("scrolled");
-      } else {
-        nav.classList.remove("scrolled");
-      }
+      ticking = false;
+      nav.classList.toggle("scrolled", window.scrollY > 50);
       let current = "";
       sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-        if (window.scrollY >= sectionTop - 200) {
-          current = section.getAttribute("id");
+        if (window.scrollY >= section.offsetTop - 200) {
+          current = section.id;
         }
       });
       navItems.forEach((item) => {
-        item.classList.remove("active");
-        if (item.getAttribute("href") === `#${current}`) {
-          item.classList.add("active");
+        const isActive = item.getAttribute("href") === `#${current}`;
+        item.classList.toggle("active", isActive);
+        if (isActive && current) {
+          item.setAttribute("aria-current", "location");
+        } else {
+          item.removeAttribute("aria-current");
         }
       });
     }
-    window.addEventListener("scroll", updateActiveLink);
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateActiveLink);
+      }
+    }, { passive: true });
     updateActiveLink();
   }
 
   // src/scripts/animations.js
   function initScrollAnimations() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     const cards = document.querySelectorAll(".card");
     const projects = document.querySelectorAll(".project");
     const observerOptions = {
@@ -89,6 +111,8 @@
     const modalDemo = document.getElementById("modalProjectDemo");
     const modalImg = document.getElementById("modalProjectImg");
     const projectCards = document.querySelectorAll(".project");
+    const background = [...document.body.children].filter((el) => el !== modal && el.tagName !== "SCRIPT");
+    let returnFocusTo = null;
     function lockScroll() {
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
@@ -99,58 +123,58 @@
     }
     function closeModal() {
       modal.classList.remove("active");
+      background.forEach((el) => {
+        el.inert = false;
+      });
       unlockScroll();
+      if (returnFocusTo) {
+        returnFocusTo.focus();
+        returnFocusTo = null;
+      }
     }
     function openModal(project) {
       const title = project.querySelector("h3").textContent;
-      const tech = project.querySelector("span").textContent;
+      const tech = project.querySelector(".project-tech").textContent;
       const description = project.querySelector("p").textContent;
       const img = project.querySelector(".project-img").src;
-      const { github, demo, details, wip } = project.dataset;
+      const { github, demo, details = "", wip } = project.dataset;
       modalTitle.textContent = title;
       modalTech.textContent = tech;
       modalStatus.hidden = wip !== "true";
       modalDescription.textContent = description;
       modalImg.src = img;
-      modalImg.alt = title;
-      if (github) {
-        modalLink.href = github;
-        modalLink.hidden = false;
-      } else {
-        modalLink.hidden = true;
-      }
-      if (demo) {
-        modalDemo.href = demo;
-        modalDemo.hidden = false;
-      } else {
-        modalDemo.hidden = true;
-      }
+      modalImg.alt = `${title} screenshot`;
+      modalLink.hidden = !github;
+      if (github) modalLink.href = github;
+      modalDemo.hidden = !demo;
+      if (demo) modalDemo.href = demo;
       modalDetails.replaceChildren();
-      const colonIndex = details.indexOf(":");
-      const label = document.createElement("p");
-      const labelStrong = document.createElement("strong");
-      labelStrong.textContent = details.slice(0, colonIndex + 1);
-      label.appendChild(labelStrong);
-      const list = document.createElement("ul");
-      details.slice(colonIndex + 1).split("\u2022").forEach((item) => {
-        const trimmed = item.trim();
-        if (!trimmed) return;
-        const li = document.createElement("li");
-        li.textContent = trimmed;
-        list.appendChild(li);
-      });
-      modalDetails.append(label, list);
+      if (details) {
+        const colonIndex = details.indexOf(":");
+        const label = document.createElement("p");
+        const labelStrong = document.createElement("strong");
+        labelStrong.textContent = details.slice(0, colonIndex + 1);
+        label.appendChild(labelStrong);
+        const list = document.createElement("ul");
+        details.slice(colonIndex + 1).split("\u2022").forEach((item) => {
+          const trimmed = item.trim();
+          if (!trimmed) return;
+          const li = document.createElement("li");
+          li.textContent = trimmed;
+          list.appendChild(li);
+        });
+        modalDetails.append(label, list);
+      }
+      returnFocusTo = project.querySelector(".project-see-more");
       modal.classList.add("active");
+      background.forEach((el) => {
+        el.inert = true;
+      });
       lockScroll();
+      modalClose.focus();
     }
     projectCards.forEach((project) => {
       project.addEventListener("click", () => openModal(project));
-      project.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          project.click();
-        }
-      });
     });
     modalClose.addEventListener("click", closeModal);
     modalOverlay.addEventListener("click", closeModal);
@@ -165,6 +189,5 @@
   initTheme();
   initNav();
   initProjectModal();
-  window.addEventListener("load", initScrollAnimations);
   initScrollAnimations();
 })();

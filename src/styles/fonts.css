@@ -1,0 +1,37 @@
+/* Fuentes de texto autoalojadas (antes venían de Google Fonts).
+   Los .woff2 salen de los paquetes @fontsource/* en node_modules; esbuild los
+   copia a build/fonts/ al compilar, igual que hace con los de Font Awesome.
+   Solo subset "latin" (cubre español: á, é, ñ...) y solo los pesos que se
+   cargaban antes desde Google (Nunito 200/400/700), para no cambiar el aspecto. */
+
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 200;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource/nunito/files/nunito-latin-200-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource/nunito/files/nunito-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource/nunito/files/nunito-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Permanent Marker';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2') format('woff2');
+}

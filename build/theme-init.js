@@ -1,0 +1,1 @@
+(()=>{(()=>{let e=null;try{e=localStorage.getItem("theme")}catch{}let t=window.matchMedia("(prefers-color-scheme: dark)").matches,a=e==="dark"||e==="light"?e:t?"dark":"light";document.documentElement.setAttribute("data-theme",a)})();})();

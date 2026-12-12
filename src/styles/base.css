@@ -13,6 +13,12 @@ html {
     scroll-behavior: smooth;
     overflow-x: hidden;
 }
+
+/* La navbar es fija: sin esto, al saltar a #experience o #projects el
+   título de la sección queda tapado debajo de ella. */
+section[id] {
+    scroll-margin-top: 5rem;
+}
 body {
     background-color: var(--color-bg);
     color: var(--color-dark);

@@ -4,8 +4,9 @@
   "description": "Fabbeiru's portfolio",
   "private": true,
   "scripts": {
-    "build": "npm run build:js && npm run build:css",
+    "build": "npm run build:js && npm run build:theme && npm run build:css",
     "build:js": "esbuild src/scripts/main.js --bundle --outfile=build/script.js",
+    "build:theme": "esbuild src/scripts/theme-init.js --bundle --minify --outfile=build/theme-init.js",
     "build:css": "esbuild src/styles/main.css --bundle --outfile=build/style.css --loader:.woff2=file --loader:.woff=file --loader:.ttf=file --asset-names=fonts/[name]"
   },
   "keywords": [],
@@ -15,6 +16,8 @@
     "esbuild": "^0.28.1"
   },
   "dependencies": {
+    "@fontsource/nunito": "^5.3.1",
+    "@fontsource/permanent-marker": "^5.3.1",
     "@fortawesome/fontawesome-free": "^7.3.0"
   }
 }

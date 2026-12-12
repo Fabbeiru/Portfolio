@@ -3,9 +3,11 @@ import { initNav } from './nav.js';
 import { initScrollAnimations } from './animations.js';
 import { initProjectModal } from './modal.js';
 
+// El script se carga con defer: cuando corre, el DOM ya está listo.
+// initScrollAnimations se llama UNA sola vez: antes se repetía también en
+// 'load', y esa segunda llamada volvía a ocultar las tarjetas ya animadas
+// (parpadeo).
 initTheme();
 initNav();
 initProjectModal();
-
-window.addEventListener('load', initScrollAnimations);
 initScrollAnimations();

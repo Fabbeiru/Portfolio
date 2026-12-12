@@ -1,3 +1,33 @@
+/* src/styles/fonts.css */
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("./fonts/nunito-latin-200-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/nunito-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/nunito-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Permanent Marker";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/permanent-marker-latin-400-normal.woff2") format("woff2");
+}
+
 /* node_modules/@fortawesome/fontawesome-free/css/fontawesome.min.css */
 .fa,
 .fa-brands,
@@ -7524,6 +7554,9 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+}
+section[id] {
+  scroll-margin-top: 5rem;
 }
 body {
   background-color: var(--color-bg);

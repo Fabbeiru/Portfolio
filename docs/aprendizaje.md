@@ -66,20 +66,15 @@ Ventajas de self-hostear:
 - **CSP más simple**: con todo self-hosteado, `style-src`/`font-src` pueden ser solo `'self'`, sin
   necesidad de listar `fonts.googleapis.com`/`fonts.gstatic.com` como excepciones.
 
-Cómo se hace en la práctica (esto es lo que falta hacer aquí para Nunito/Permanent Marker, que hoy
-siguen viniendo de Google Fonts pese a que Font Awesome ya está self-hosteado):
-1. Bajar los archivos `.woff2` de la fuente (Google Fonts los ofrece para descarga, o herramientas
-   como google-webfonts-helper los arman ya optimizados).
-2. Ponerlos en `src/fonts/` (el loader `.woff2`/`.woff`/`.ttf` de esbuild ya configurado en
-   `build:css` los copia a `build/fonts/` automáticamente al compilar, igual que hace hoy con los
-   de Font Awesome).
-3. Declarar `@font-face` en el CSS apuntando a esos archivos locales, en vez del `<link>` a
-   googleapis.com.
-4. Sacar el `<link rel="preconnect">` a fonts.googleapis.com/gstatic.com del `<head>`, y angostar
-   el CSP (`style-src 'self' 'unsafe-inline'`, `font-src 'self'`) ya que no hace falta la excepción.
-
-Es exactamente el mismo patrón que ya se aplicó con Font Awesome — solo falta repetirlo para las
-dos fuentes de texto.
+Cómo se hizo aquí (dic 2026), con el mismo patrón que Font Awesome:
+1. Los `.woff2` vienen de los paquetes npm `@fontsource/nunito` y `@fontsource/permanent-marker`
+   (las mismas fuentes de Google Fonts, empaquetadas para instalarlas con npm).
+2. `src/styles/fonts.css` declara los `@font-face` apuntando a esos archivos en `node_modules`;
+   el loader `.woff2` de esbuild los copia a `build/fonts/` al compilar. Solo subset `latin`
+   (cubre á, é, ñ...) y solo los pesos que ya se usaban (Nunito 200/400/700).
+3. Se quitaron del `<head>` el `<link>` a googleapis.com y los `preconnect`, y el CSP quedó en
+   `style-src 'self'` y `font-src 'self'` (sin excepciones de Google ni `'unsafe-inline'`, que
+   no hacía falta: asignar `el.style.x` desde JS no es "estilo inline" a ojos del CSP).
 
 ### Bundler / build step (esbuild)
 Herramienta que toma código fuente organizado en varios archivos (con `import`/`export` reales,
@@ -127,6 +122,14 @@ cada push, estos archivos generados deben seguir commiteados y actualizados manu
 `npm run build` antes de cada push, o el sitio publicado queda desactualizado (sigue sirviendo la
 versión vieja) o directamente roto (si `build/` nunca se generó, esos archivos no existen y el
 sitio carga sin estilos ni JS).
+
+### Tema sin destello: `theme-init.js` en el `<head>`
+El script principal va con `defer` (se ejecuta después de pintar), así que si él decidía el tema,
+quien usa modo oscuro veía primero la página en claro. `build/theme-init.js` es un script mínimo que
+se carga en el `<head>` sin `defer` y pone `data-theme` antes del primer pintado. Va en archivo
+aparte y no inline porque el CSP solo permite scripts de `'self'`. Además, la preferencia solo se
+guarda en `localStorage` cuando el usuario pulsa el botón: mientras no lo haga, la web sigue al
+sistema operativo (también si cambia con la página abierta).
 
 ### `assets/` vs. `build/`
 Separados a propósito para que la carpeta diga, con solo mirarla, qué se edita a mano y qué no:

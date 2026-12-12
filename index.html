@@ -8,8 +8,8 @@
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
         script-src 'self';
-        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-        font-src 'self' https://fonts.gstatic.com;
+        style-src 'self';
+        font-src 'self';
         img-src 'self';
         connect-src 'self';
         object-src 'none';
@@ -25,18 +25,16 @@
 
     <link rel="icon" href="./assets/favicon.ico">
     <link rel="apple-touch-icon" href="./assets/myIcon.png"/>
+    <script src="./build/theme-init.js"></script>
     <link rel="stylesheet" href="./build/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 </head>
-<body translate="no">
+<body>
 
     <nav aria-label="Main navigation">
         <div class="navbar">
             <div class="nav-header">
-                <a href="#" class="nav-item">
-                    <span class="logo-text" aria-label="Fabbeiru Home">
+                <a href="#" class="nav-item" aria-label="Fabbeiru, back to top">
+                    <span class="logo-text" translate="no" aria-hidden="true">
                         <span class="letter">F</span>AB<span class="letter">B</span>EIRU
                     </span>
                 </a>
@@ -63,7 +61,7 @@
                 <div class="card-header">
                     <div class="card-cover"></div>
                     <img src="./assets/myLogo.png" alt="Fabbeiru's logo">
-                    <h1 class="name">Fabián Beirutti</h1>
+                    <h1 class="name" translate="no">Fabián Beirutti</h1>
                     <span class="profession">Computer Engineer</span>
                 </div>
                 <ul class="card-main topics">
@@ -141,7 +139,7 @@
     <!-- Divider: header → experience -->
     <div class="section-divider section-divider--header-experience" aria-hidden="true"></div>
 
-    <main id="main-content" role="main">
+    <main id="main-content">
         <section id="experience">
             <h2 class="section-title">Experience</h2>
             <div class="experience-wrapper">
@@ -247,62 +245,62 @@
         <section id="projects">
             <h2 class="section-title">Projects</h2>
             <div class="projects-wrapper">
-                <div class="project" role="button" tabindex="0" aria-label="View Knowledge Wiki project details"
+                <div class="project"
                      data-github="https://github.com/Fabbeiru/my-knowledge-wiki"
                      data-demo="https://fabbeiru.github.io/my-knowledge-wiki/"
                      data-details="Features: Markdown-rendered notes • Full-text search • Type & tag filtering • Dark mode • Angular signals">
                     <h3>Knowledge Wiki</h3>
-                    <span>Angular</span>
+                    <span class="project-tech">Angular</span>
                     <img class="project-img" src="./assets/knowledgeWiki.png" alt="Knowledge Wiki project screenshot">
                     <p>Personal wiki to capture programming concepts as searchable notes, with tags, filters and dark mode.</p>
-                    <button type="button" class="project-see-more">See more</button>
+                    <button type="button" class="project-see-more" aria-label="See more about Knowledge Wiki">See more</button>
                 </div>
-                <div class="project" role="button" tabindex="0" aria-label="View Bricksei project details"
+                <div class="project"
                      data-wip="true"
                      data-details="Features: BrickLink & Rebrickable API integration • Set piece/price breakdown • Next.js + TypeScript + Tailwind • Currently in development">
                     <h3>Bricksei</h3>
-                    <span>Next.js</span>
+                    <span class="project-tech">Next.js</span>
                     <span class="wip-badge">Work in progress</span>
                     <img class="project-img" src="./assets/bricksei.png" alt="Bricksei project screenshot">
                     <p>Web app that looks up a LEGO® set's pricing and piece data to help decide whether it's worth more sold whole or parted out.</p>
-                    <button type="button" class="project-see-more">See more</button>
+                    <button type="button" class="project-see-more" aria-label="See more about Bricksei">See more</button>
                 </div>
-                <div class="project" role="button" tabindex="0" aria-label="View Movie App project details"
+                <div class="project"
                      data-github="https://github.com/Fabbeiru/MovieApp"
                      data-demo="https://fabbeiru.github.io/MovieApp/"
                      data-details="Features: IMDb API integration • Real-time search • Movie details display • Responsive design • Error handling">
                     <h3>Movie App</h3>
-                    <span>TypeScript</span>
+                    <span class="project-tech">TypeScript</span>
                     <img class="project-img" src="./assets/movieApp.png" alt="Movie App project screenshot">
                     <p>Search a movie by its title or imdbID and get some information about it.</p>
-                    <button type="button" class="project-see-more">See more</button>
+                    <button type="button" class="project-see-more" aria-label="See more about Movie App">See more</button>
                 </div>
-                <div class="project" role="button" tabindex="0" aria-label="View Robomap project details"
+                <div class="project"
                      data-github="https://github.com/Fabbeiru/TFG"
                      data-details="Features: ROS implementation • Real-time localization • Multiple sensor integration • SLAM algorithms">
                     <h3>Robomap</h3>
-                    <span>Python</span>
+                    <span class="project-tech">Python</span>
                     <img class="project-img" src="./assets/tfg.png" alt="Robomap project screenshot">
                     <p>Bachelor's dissertation about a robotic platform used in Indoor Positioning Systems or IPS.</p>
-                    <button type="button" class="project-see-more">See more</button>
+                    <button type="button" class="project-see-more" aria-label="See more about Robomap">See more</button>
                 </div>
-                <div class="project" role="button" tabindex="0" aria-label="View PCA project details"
+                <div class="project"
                      data-github="https://github.com/Fabbeiru/PCA"
                      data-details="Features: OpenMP parallelization • Intel MKL optimization • Dimensionality reduction • Performance benchmarking">
                     <h3>PCA</h3>
-                    <span>C++</span>
+                    <span class="project-tech">C++</span>
                     <img class="project-img" src="./assets/pca.png" alt="PCA project screenshot">
                     <p>Implementation of Principal Component Analysis (PCA) using OpenMP and MKL.</p>
-                    <button type="button" class="project-see-more">See more</button>
+                    <button type="button" class="project-see-more" aria-label="See more about PCA">See more</button>
                 </div>
-                <div class="project" role="button" tabindex="0" aria-label="View Cube Run project details"
+                <div class="project"
                      data-github="https://github.com/Fabbeiru/CubeRun"
                      data-details="Features: Multiplayer support • 3D graphics • Physics-based movement • Obstacle generation • Leaderboard system">
                     <h3>Cube Run</h3>
-                    <span>Processing</span>
+                    <span class="project-tech">Processing</span>
                     <img class="project-img" src="./assets/cubeRun.png" alt="Cube Run project screenshot">
                     <p>Multiplayer race game. Scale to the top before the other players!</p>
-                    <button type="button" class="project-see-more">See more</button>
+                    <button type="button" class="project-see-more" aria-label="See more about Cube Run">See more</button>
                 </div>
             </div>
         </section>

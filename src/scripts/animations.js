@@ -1,4 +1,10 @@
 export function initScrollAnimations() {
+    // Con "reducir movimiento" activado en el sistema no se oculta ni se anima
+    // nada: el contenido se muestra tal cual desde el principio.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
     const cards = document.querySelectorAll('.card');
     const projects = document.querySelectorAll('.project');
 
