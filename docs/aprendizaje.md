@@ -131,6 +131,17 @@ aparte y no inline porque el CSP solo permite scripts de `'self'`. Además, la p
 guarda en `localStorage` cuando el usuario pulsa el botón: mientras no lo haga, la web sigue al
 sistema operativo (también si cambia con la página abierta).
 
+### Imágenes: WebP al doble del tamaño en que se muestran
+Las capturas de proyectos se ven a 150px como mucho en la tarjeta y a ~350px en el modal (es la
+misma imagen), así que se guardan en WebP a 720px de ancho como máximo: el doble de lo mostrado,
+para que se vean nítidas en pantallas de alta densidad ("2x"/Retina), sin agrandar las que ya eran
+más pequeñas. Pasaron de ~1,9 MB en PNG a ~180 KB en total sin diferencia visible. Cada `<img>`
+lleva `width`/`height` con sus dimensiones reales (el navegador reserva el hueco antes de
+descargarla y la página no "salta") y las de proyectos `loading="lazy"` (no se descargan hasta
+acercarse a ellas). `myLogo.png` se mantiene en PNG solo para `og:image`, porque algunas redes no
+aceptan WebP en la vista previa al compartir. El favicon pasó a ser un `.ico` real de 32 y 48px
+(antes era un PNG de 1024px renombrado, 196 KB).
+
 ### `assets/` vs. `build/`
 Separados a propósito para que la carpeta diga, con solo mirarla, qué se edita a mano y qué no:
 `assets/` son imágenes estáticas (logos, capturas de proyectos, preview del README) que subís vos

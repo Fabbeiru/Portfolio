@@ -7838,6 +7838,7 @@ header {
 }
 .card-cover img {
   width: 6rem;
+  height: auto;
 }
 .card-identity {
   display: flex;

@@ -65,6 +65,9 @@ header {
 
 .card-cover img {
     width: 6rem;
+    /* El <img> lleva width/height (192) para reservar el hueco; sin esto el
+       atributo height fijaría 192px de alto aunque el ancho sea 6rem. */
+    height: auto;
 }
 
 .card-identity {
