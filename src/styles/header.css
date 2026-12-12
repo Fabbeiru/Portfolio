@@ -1,6 +1,10 @@
 /* ---------------- */
 /* ---- HEADER ---- */
 /* ---------------- */
+/* Opción B del rediseño (dic 2026): a la izquierda, una tarjeta de
+   identidad (logo, nombre, profesión y los botones sociales); a la derecha,
+   el About Me con el stack agrupado por áreas. Los chips de soft skills,
+   AWS y Sports se quitaron: no aportaban información verificable. */
 header {
     width: 100%;
     display: flex;
@@ -20,12 +24,31 @@ header {
     margin: 0 auto;
 }
 
-.card-cover {
+/* === Tarjeta de identidad === */
+/* Con .header-wrapper delante para ganarle a las reglas genéricas de .card
+   de base.css y responsive.css (padding, width) sin usar !important. */
+.header-wrapper .profile-card {
     width: 100%;
-    height: 160px;
-    position: absolute;
-    top: -10%;
-    left: 0;
+    max-width: 340px;
+    padding: 0;
+    flex-shrink: 0;
+    text-align: center;
+    /* Sombra tintada de azul, acorde a la paleta (en oscuro la sustituye
+       el override de [data-theme="dark"] .card). */
+    box-shadow: 0 12px 32px rgba(59, 130, 196, 0.18);
+}
+
+/* La franja de color lleva sus propias esquinas redondeadas (en vez de
+   overflow:hidden en la tarjeta) para que el tooltip de los botones
+   sociales pueda sobresalir por encima sin quedar recortado. */
+.card-cover {
+    position: relative;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Radio de la card menos su borde de 1px, para que encaje sin hueco. */
+    border-radius: calc(1.25rem - 1px) calc(1.25rem - 1px) 0 0;
     background: linear-gradient(135deg, var(--color-dark) 0%, #2d3a52 60%, var(--color-primary-dark) 100%);
 }
 
@@ -39,194 +62,108 @@ header {
     background-color: var(--color-primary);
     opacity: 0.7;
 }
-.card-header {
-    position: relative;
-    width: 100%;
-    height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-}
-.card-header img {
+
+.card-cover img {
     width: 6rem;
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    /* Centrado dentro de la franja de color del cover (160px), no montado
-       sobre el borde con el blanco de abajo. */
-    transform: translateX(-50%) translateY(-96px);
+}
+
+.card-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 1.25rem 1.5rem 0;
 }
 
 .name {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateY(0px) translateX(-50%);
-    white-space: nowrap;
     font-size: 1.75rem;
     font-weight: 700;
+    line-height: 1.2;
     color: var(--color-dark);
 }
+
 .profession {
-    font-size: 0.7rem;
-    font-weight: 600;
+    font-size: 0.75rem;
+    font-weight: 700;
     color: var(--color-text-muted);
-    position: absolute;
-    bottom: -10%;
-    left: 50%;
-    transform: translateX(-50%) translateY(-7px);
-    white-space: nowrap;
     text-transform: uppercase;
     letter-spacing: 1.5px;
 }
 
+.location {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
 .card-main {
-    width: 90%;
-    margin-bottom: 2.5rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    margin: 1.25rem 1.5rem 0;
     border-top: 1px solid var(--color-border);
-    padding-top: 1.25rem;
-}
-.card-main p {
-    font-size: 0.9rem;
-    opacity: 0.8;
 }
 
-.topics {
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    list-style: none;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.topics li {
-    margin: 0;
-    padding: 0.5rem 1.2rem;
-    border-radius: 2rem;
-    border: 1.5px solid;
-    background-color: var(--color-white);
-    font-size: 0.85rem;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: all 0.3s ease;
-    cursor: default;
-}
-
-.topics li:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(59, 130, 196, 0.15);
-}
-
-/* Colores personalizados por categoría */
-.topics .teamwork {
-    border-color: var(--color-accent-teal);
-    color: var(--color-accent-teal);
-}
-
-.topics .teamwork i {
-    color: var(--color-accent-teal);
-}
-
-.topics .problem-solving {
-    border-color: var(--color-accent-indigo);
-    color: var(--color-accent-indigo);
-}
-
-.topics .problem-solving i {
-    color: var(--color-accent-indigo);
-}
-
-.topics .skill-aws,
-.topics .skill-springboot {
-    border-color: var(--color-accent-teal);
-    color: var(--color-accent-teal);
-}
-
-.topics .skill-aws i,
-.topics .skill-springboot i {
-    color: var(--color-accent-teal);
-}
-
-.topics .skill-java,
-.topics .skill-typescript {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-}
-
-.topics .skill-java i,
-.topics .skill-typescript i {
-    color: var(--color-primary);
-}
-
-.topics .skill-mongodb,
-.topics .skill-git {
-    border-color: var(--color-accent-indigo);
-    color: var(--color-accent-indigo);
-}
-
-.topics .skill-mongodb i,
-.topics .skill-git i {
-    color: var(--color-accent-indigo);
-}
-
-.topics .detail-oriented {
-    border-color: var(--color-accent-indigo);
-    color: var(--color-accent-indigo);
-}
-
-.topics .detail-oriented i {
-    color: var(--color-accent-indigo);
-}
-
-.topics .sports {
-    border-color: var(--color-accent-red);
-    color: var(--color-accent-red);
-}
-
-.topics .sports i {
-    color: var(--color-accent-red);
-    font-size: 0.95rem;
-}
-
+/* === About Me === */
 .about {
-    width: 90%;
+    width: 100%;
+    max-width: 62ch;
 }
-.about h2 {
-    margin-top: 1rem;
-    text-align: center;
-    font-family: 'Permanent Marker';
-    font-size: var(--font-size-xl);
-    color: var(--color-dark);
-}
-.about h2, .about p {
-    margin-bottom: 1rem;
+.about .section-title {
+    margin-bottom: 1.25rem;
 }
 .about p {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-base);
     color: var(--color-text-muted);
     line-height: 1.75;
-    /* Ancho máximo de lectura — sin esto, en pantallas anchas las líneas
-       se estiran demasiado y cansan la vista. */
-    max-width: 60ch;
+    margin-bottom: 1rem;
 }
 
 /* Primera oración con un poco más de peso/color que el resto — da una
    jerarquía de "titular + apoyo" en vez de un bloque de texto plano. */
-.about-lead {
+.about .about-lead {
+    font-size: var(--font-size-lg);
     color: var(--color-dark);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-bold);
+}
+
+/* === Stack agrupado por áreas === */
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.stack-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.stack-label {
+    width: 5.5rem;
+    flex-shrink: 0;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-muted);
+}
+
+.stack-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.stack-list li {
+    font-size: var(--font-size-sm);
+    padding: 0.25rem 0.85rem;
+    border-radius: 2rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    color: var(--color-dark);
 }
 
 .socials-wrapper {
-    padding: 0;
-    margin: 2.5rem 0 1rem;
+    margin: 1.25rem 1.5rem 0;
+    padding: 1.5rem 0;
     display: flex;
     justify-content: center;
     align-items: center;

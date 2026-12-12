@@ -19,12 +19,25 @@
     }
 
     .nav-item {
-        padding: 0.4rem 0.75rem;
+        padding: 0.3rem 0.6rem;
         font-size: 0.85rem;
     }
 
     .nav-item i {
         font-size: 1.2rem;
+    }
+
+    /* Icono + etiqueta pequeña debajo: sin texto, los iconos solos no se
+       entendían. Solo hay 2 enlaces, así que no hace falta menú. */
+    .nav-links .nav-item {
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+
+    .nav-links .nav-item span {
+        display: block;
+        font-size: 0.7rem;
+        line-height: 1;
     }
 }
 
@@ -53,24 +66,12 @@
         margin: 1rem 0;
     }
 
-    /* La card de presentación es width:80% del header-wrapper por defecto
-       (base.css) — a este ancho de pantalla deja bastante margen sin usar
-       a los costados. Se ensancha puntualmente aquí. */
-    .header-wrapper .card {
-        width: 92%;
-    }
-
     .about {
         width: 94%;
     }
 
-    .topics {
-        gap: 0.35rem;
-    }
-
-    .topics li {
-        padding: 0.5rem 0.75rem;
-        font-size: 0.8rem;
+    .stack-label {
+        width: 4.75rem;
     }
 
     .socials-wrapper {
@@ -130,17 +131,6 @@
     }
 }
 
-/* Entre 512-767px el header sigue en columna (ver nota de la query de
-   768px de abajo), y la card de presentación por defecto puede llegar a
-   515px de ancho — suficiente para que las pills quepan 3 por fila en vez
-   de 2. Se angosta la card en este rango puntual para que las pills
-   envuelvan de a 2, como en mobile. */
-@media (min-width: 512px) and (max-width: 767px) {
-    .header-wrapper .card {
-        max-width: 420px;
-    }
-}
-
 /* Tablets y dispositivos medianos (768px - 1023px).
    Antes arrancaba en 512px, pero a esa altura "card" y "about" a 45% cada
    uno (~230px) no alcanzan ni para que "Fabián Beirutti" entre en una
@@ -170,13 +160,8 @@
         gap: 3rem;
     }
 
-    .card {
-        width: 45%;
-        max-width: none;
-    }
-
     .about {
-        width: 45%;
+        flex: 1;
         text-align: left;
     }
 }
@@ -204,6 +189,15 @@
 
     .experience-wrapper .row {
         margin: 0;
+    }
+
+    /* Zigzag intermedio: cada tarjeta sube 50px y empieza un poco antes de
+       que termine la del otro lado, para acortar la sección sin que quede
+       apiñada. Límite seguro: dos tarjetas del MISMO lado quedan separadas
+       por (alto de la tarjeta de en medio - 2 x 50px); la más baja mide
+       ~180px, así que siempre queda hueco. Si se sube este valor, revisar. */
+    .experience-wrapper .row + .row {
+        margin-top: -50px;
     }
 
     .experience-wrapper .row article {

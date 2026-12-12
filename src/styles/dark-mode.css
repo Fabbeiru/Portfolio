@@ -6,6 +6,7 @@
     --color-bg:           #0F1117;
     --color-white:        #1C2333;
     --color-border:       #2D3748;
+    --color-divider:      #2D3748;
     --color-text-muted:   #94A3B8;
     --color-timeline:     #2D3748;
     --color-primary:      #60A5FA;
@@ -45,7 +46,7 @@
     background: linear-gradient(135deg, #0A0D14 0%, #161B27 60%, #1D3461 100%);
 }
 
-[data-theme="dark"] .topics li {
+[data-theme="dark"] .stack-list li {
     background-color: #0F1117;
 }
 
@@ -132,7 +133,7 @@ body,
 nav,
 header,
 .card,
-.topics li,
+.stack-list li,
 .social-icon a,
 #experience,
 .experience-wrapper .row article,

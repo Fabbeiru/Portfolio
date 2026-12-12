@@ -25,6 +25,7 @@
        (2da, y cualquier 4ta que hubiera) usa --color-bg. */
     --color-projects-bg: var(--color-header-bg);
     --color-border:      #E2E8F0;   /* bordes suaves */
+    --color-divider:     #C5D5E8;   /* línea entre secciones */
     --color-text-muted:  #64748B;   /* textos secundarios, fechas */
     --color-timeline:    #CBD5E1;   /* línea central del timeline */
 

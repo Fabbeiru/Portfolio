@@ -85,12 +85,34 @@ body {
     }
 }
 
+/* Permanent Marker queda solo para el logo; los títulos van en Nunito
+   (más legible) con una barrita de acento debajo como remate. */
 .section-title {
-    font-family: 'Permanent Marker';
-    font-size: 2.5rem;
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.2;
     color: var(--color-dark);
     margin-bottom: 2rem;
     text-align: center;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--color-primary);
+    margin: 0.75rem auto 0;
+}
+
+/* En el About Me el título va alineado a la izquierda, con el texto. */
+.about .section-title {
+    text-align: left;
+}
+
+.about .section-title::after {
+    margin-left: 0;
 }
 
 /* === Card reutilizable === */
@@ -111,26 +133,8 @@ body {
     transform: translateY(-4px);
 }
 
-/* Card especial del header con foto */
-.header-wrapper .card {
-    width: 80%;
-    max-width: 515px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 2.5rem;
-    background-color: var(--color-white);
-    border-radius: 5px;
-    /* Antes era un aro gris plano (0 0 0 8px rgba(0,0,0,.1)) que se veía
-       apagado en claro. En dark mode ya queda bien porque el override de
-       [data-theme="dark"] .card gana por orden de cascada; aquí se cambia
-       el look del claro por una sombra tintada de azul, más acorde a la
-       paleta. */
-    box-shadow: 0 12px 32px rgba(59, 130, 196, 0.18);
-    overflow: hidden;
-    padding: 0;
-}
+/* La card del header (tarjeta de identidad) tiene sus estilos propios en
+   header.css (.profile-card). */
 
 /* Animaciones para elementos */
 .animate-fade {

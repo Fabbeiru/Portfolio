@@ -2,7 +2,8 @@
    Los .woff2 salen de los paquetes @fontsource/* en node_modules; esbuild los
    copia a build/fonts/ al compilar, igual que hace con los de Font Awesome.
    Solo subset "latin" (cubre español: á, é, ñ...) y solo los pesos que se
-   cargaban antes desde Google (Nunito 200/400/700), para no cambiar el aspecto. */
+   usan: Nunito 200/400/700 (los que ya se cargaban de Google) y 800 (títulos
+   de sección, desde el rediseño de dic 2026). */
 
 @font-face {
     font-family: 'Nunito';
@@ -26,6 +27,14 @@
     font-weight: 700;
     font-display: swap;
     src: url('../../node_modules/@fontsource/nunito/files/nunito-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('../../node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2') format('woff2');
 }
 
 @font-face {

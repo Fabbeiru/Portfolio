@@ -1,27 +1,13 @@
 /* --------------------------------- */
 /* ---- SEPARADORES DE SECCIÓN  ---- */
 /* --------------------------------- */
-/* Franja de transición entre secciones: un degradado alto (no una línea
-   sutil de pocos px) para que se note como un gesto deliberado, no como
-   un corte brusco justo antes del título de la siguiente sección.
-   Usa los mismos tokens de color que cada sección, así siempre calza
-   perfecto en claro y oscuro sin necesidad de overrides aparte. */
+/* Dic 2026: el degradado de 100px se cambió por un corte limpio entre las
+   franjas de color alternas (que se mantienen) con una línea fina, y una
+   barrita de acento bajo cada título de sección (ver .section-title en
+   base.css). Mismo carácter, mucho menos espacio muerto entre secciones.
+   El color sale de un token propio para que se note en claro y oscuro. */
 .section-divider {
     width: 100%;
-    height: 100px;
-}
-
-/* Degradado simple de 2 puntas. Antes (cuando --color-header-bg y
-   --color-bg eran casi el mismo tono) hacía falta un tercer stop con un
-   tinte de acento para que se notara el barrido; ahora que la paleta tiene
-   contraste real entre franjas, ese tinte quedó de más — y calibrado para
-   los valores viejos, generaba una transición despareja entre los dos
-   dividers. Con solo los tokens reales alcanza, y calza igual en claro y
-   oscuro sin overrides aparte. */
-.section-divider--header-experience {
-    background: linear-gradient(to bottom, var(--color-header-bg), var(--color-bg));
-}
-
-.section-divider--experience-projects {
-    background: linear-gradient(to bottom, var(--color-bg), var(--color-projects-bg));
+    height: 1px;
+    background-color: var(--color-divider);
 }
