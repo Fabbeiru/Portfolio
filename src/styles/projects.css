@@ -23,23 +23,32 @@
     margin: 50px auto 0;
     display: grid;
     grid-template-columns: 1fr;
+    /* En una sola columna la tarjeta ocupa el ancho disponible hasta 560px:
+       sin tope llegaba a 592px justo antes de pasar a dos columnas de 300,
+       y el salto era del doble. */
+    --card-max: 560px;
     justify-items: center;
     gap: 2.5rem;
 }
 
-@media (min-width: 640px) {
+/* 2 columnas desde 800px y no desde 640: por debajo, cada columna se
+   quedaba en 252-284px, más estrechas que la tarjeta de una sola columna. */
+@media (min-width: 800px) {
     .projects-wrapper {
         grid-template-columns: repeat(2, 1fr);
+        /* Por variable y no con max-width directo sobre .project: su regla
+           base está más abajo en el fichero y, con la misma especificidad,
+           ganaba por orden y anulaba el tope. */
+        --card-max: 380px;
     }
 }
 
-/* A partir de 1280px hay margen de sobra para 3 columnas sin que cada card
-   quede angosta (a 1024-1279px, 3 columnas dejaría cards de ~250px, muy
-   apretadas para el padding e imagen que ya tienen). Con 6 proyectos, 3
-   columnas da 2 filas completas — igual de prolijo que 2 columnas, pero
-   aprovecha mejor el ancho en vez de dejar el layout más angosto que el
-   resto de las secciones (que sí usan el ancho completo en desktop). */
-@media (min-width: 1280px) {
+/* 3 columnas desde 1240px: es el ancho a partir del cual las tres caben sin
+   bajar de ~300px por tarjeta. Con dos columnas a partir de aquí sobraba
+   demasiado aire a los lados. Con 6 proyectos, 3 columnas dan 2 filas
+   completas; 4 columnas dejarían una fila huérfana de 2, así que es el
+   máximo razonable. */
+@media (min-width: 1240px) {
     .projects-wrapper {
         grid-template-columns: repeat(3, 1fr);
     }
@@ -47,13 +56,19 @@
 
 .projects-wrapper .project {
     width: 100%;
-    max-width: 520px;
+    /* El padding es variable para que la imagen a sangre pueda compensarlo
+       con márgenes negativos sin repetir el valor en cada breakpoint. */
+    --card-pad: 1.5rem;
+    /* En una sola columna la tarjeta ocupa el ancho del contenedor: con la
+       imagen de cabecera, una tarjeta estrecha centrada dejaba demasiado
+       aire a los lados. Con 2 o 3 columnas, --card-max la limita. */
+    max-width: var(--card-max, 100%);
     /* Sin min-height fijo: con las cards más anchas (grid de 2 columnas),
        el texto envuelve en menos líneas y un alto fijo dejaba un hueco
        vacío grande antes del botón. El grid igual estira todas las cards
        de una misma fila a la altura de la más alta (comportamiento por
        defecto), así que siguen alineadas entre sí sin desperdiciar espacio. */
-    padding: 1.5rem;
+    padding: var(--card-pad);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -82,14 +97,34 @@
 
 .project span {
     font-size: 0.75rem;
+    /* Alto previsible: lo usa --badge-height para reservar dos líneas. */
+    line-height: 1.1875rem;
     color: var(--color-primary-text);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.6px;
-    margin-bottom: 0.75rem;
     background-color: #E0EFFE;
     padding: 3px 10px;
     border-radius: 99px;
+}
+
+/* Las etiquetas van en una fila propia para que todas las tarjetas tengan
+   la misma estructura: sin ella, las que llevan badge de WIP empujaban la
+   imagen y el texto 29px hacia abajo y la rejilla se veía descuadrada. */
+.project-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Alto de una etiqueta: 19px de línea + 3px de padding arriba y abajo. */
+    --badge-height: 1.5625rem;
+    --badge-gap: 0.25rem;
+    gap: var(--badge-gap);
+    /* Siempre el alto de dos etiquetas, lleve una o dos: así todas las
+       tarjetas tienen la misma estructura y el contenido de debajo queda a
+       la misma altura, sin depender de cuántas etiquetas tenga cada una. */
+    min-height: calc(2 * var(--badge-height) + var(--badge-gap));
+    justify-content: center;
+    margin-bottom: 0.75rem;
 }
 
 /* Badge de estado, distinto del tag de tecnología (mismo tamaño/forma,
@@ -98,23 +133,27 @@
 .project span.wip-badge {
     color: #92400E;
     background-color: #FEF3C7;
-    margin-top: -0.5rem;
 }
 
 .project-img {
-    width: 150px;
-    height: 150px;
-    object-fit: contain;
-    border-radius: 0.75rem;
-    border: 1px solid var(--color-border);
+    /* A sangre y como primer bloque de la tarjeta, al estilo de la portada
+       de la tarjeta de identidad: compensa el padding con márgenes
+       negativos. Con object-fit: cover todas las capturas llenan el mismo
+       encuadre 16:10, así que ya no se nota que cada una tiene su propia
+       proporción, que era lo que rompía la rejilla visualmente. */
+    width: calc(100% + 2 * var(--card-pad));
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center;
+    margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 1.25rem;
     background-color: var(--color-bg);
-    padding: 0.5rem;
-    margin: 0.5rem 0 1rem;
+    border-bottom: 1px solid var(--color-border);
     transition: transform 0.3s ease;
 }
 
 .projects-wrapper .project:hover .project-img {
-    transform: scale(1.05);
+    transform: scale(1.03);
 }
 
 .project h3 {
@@ -171,4 +210,32 @@
 
 .project a:focus:not(:focus-visible) {
     outline: none;
+}
+
+/* Descripción a 3 líneas: entre tarjetas variaba de 3 a 5 y descuadraba la
+   rejilla. El texto completo sigue estando en el detalle del proyecto. */
+.project p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* El botón se pega abajo, así queda a la misma altura en toda la fila. */
+.project-see-more {
+    margin-top: auto;
+}
+
+/* En una sola columna la tarjeta es ancha, y con el marco 16:10 la imagen se
+   comía media pantalla de alto. Proporción apaisada: gana ancho sin crecer
+   en vertical, a costa de recortar algo más de la captura (object-fit:
+   cover), que en el listado no importa porque el detalle la muestra entera. */
+@media (max-width: 799px) {
+    .project-img {
+        aspect-ratio: 5 / 2;
+        /* Anclada arriba: al recortar tanto en vertical, el centro de la
+           imagen no es lo que identifica el proyecto (cabecera de la app,
+           título del póster, primera caja del diagrama). */
+        object-position: top center;
+    }
 }

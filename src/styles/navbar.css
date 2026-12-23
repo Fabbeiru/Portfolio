@@ -16,6 +16,15 @@ nav {
     backdrop-filter: blur(10px);
 }
 
+/* Ver modal.js: al bloquear el scroll de html y body, el sticky deja de
+   tener contenedor de scroll y el navbar se iba de la vista. Fijo mientras
+   el modal está abierto, y por debajo de su capa, así se atenúa igual que
+   el resto del fondo. */
+.modal-open nav {
+    position: fixed;
+    top: 0;
+}
+
 nav.scrolled {
     box-shadow: 0 8px 24px rgba(28, 35, 51, 0.28);
 }

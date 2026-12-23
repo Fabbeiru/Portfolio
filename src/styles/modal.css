@@ -88,8 +88,10 @@
     height: 260px;
     border-radius: 1rem;
     object-fit: contain;
-    background-color: #f9fafb;
-    padding: 1rem;
+    /* Sin borde ni padding: en la tarjeta la imagen ya va a sangre, y el
+       marco gris aquí rompía la coherencia entre listado y detalle. Queda
+       el fondo para las capturas que no llenan el marco. */
+    background-color: var(--color-bg);
 }
 
 .modal-project-info h2 {
@@ -99,6 +101,15 @@
     margin-bottom: 0.5rem;
 }
 
+/* Las dos etiquetas en una fila con una única separación: antes cada una
+   llevaba sus propios márgenes y el hueco cambiaba según hubiera badge o no. */
+.modal-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
 .modal-tech {
     display: inline-block;
     font-size: 0.85rem;
@@ -106,7 +117,6 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    margin-bottom: 1.5rem;
     padding: 0.5rem 1rem;
     background-color: rgba(59, 130, 196, 0.1);
     border-radius: 0.5rem;
@@ -119,7 +129,6 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    margin: 0 0 1.5rem 0.75rem;
     padding: 0.5rem 1rem;
     background-color: #FEF3C7;
     border-radius: 0.5rem;
@@ -207,7 +216,18 @@
 }
 
 /* Responsive Modal */
-@media (max-width: 767px) {
+
+/* Una sola columna hasta 1280px. Con dos columnas antes de ese ancho, la
+   columna de texto se quedaba entre 294 y 348px (32-43 caracteres por línea,
+   por debajo del mínimo de 45) y el detalle necesitaba scroll interno. En
+   una columna el texto llega a ~64 caracteres y casi siempre cabe entero. */
+@media (max-width: 639px) {
+    .modal-project-img {
+        height: 180px;
+    }
+}
+
+@media (max-width: 1279px) {
     .modal-body {
         grid-template-columns: 1fr;
         gap: 1.5rem;
@@ -216,7 +236,12 @@
 
     .modal-project-img {
         order: 1;
-        height: 180px;
+        /* Marco 16:10 en vez de una franja fija: con una altura de 220px la
+           imagen quedaba escalada al alto y sobraba medio ancho a los lados.
+           El tope evita que en pantallas anchas empuje el texto fuera. */
+        height: auto;
+        aspect-ratio: 16 / 10;
+        max-height: 300px;
     }
 
     .modal-content {
@@ -234,5 +259,31 @@
     .modal-close {
         top: 1rem;
         right: 1rem;
+    }
+}
+
+/* Pantallas grandes: el modal se ensancha y la imagen gana sitio. A 800px la
+   captura se quedaba en ~350px y los diagramas no se leían. Con 1100px la
+   columna de la imagen ronda los 550px, por debajo del ancho de origen de
+   las capturas (720px, y 1440 las regeneradas), así que no se escalan. */
+@media (min-width: 1280px) {
+    .modal-content {
+        max-width: 1100px;
+    }
+
+    .modal-body {
+        /* Mitad y mitad: con 1.3fr para la imagen, la columna de texto se
+           quedaba en 423px (43 caracteres por línea). */
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        padding: 2.5rem;
+    }
+
+    .modal-project-img {
+        /* Mismo marco 16:10 que en apilado: con 420px de alto fijo el marco
+           quedaba casi cuadrado y sobraba banda arriba y abajo. */
+        height: auto;
+        aspect-ratio: 16 / 10;
+        max-height: 460px;
     }
 }

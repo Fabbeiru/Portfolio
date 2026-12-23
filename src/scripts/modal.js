@@ -28,11 +28,16 @@ export function initProjectModal() {
     function lockScroll() {
         document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
+        // Con el scroll bloqueado desaparece el contenedor de scroll, y con
+        // él el position:sticky del navbar, que se iba a su sitio original
+        // (fuera de la vista). Mientras el modal está abierto se fija.
+        document.documentElement.classList.add('modal-open');
     }
 
     function unlockScroll() {
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
+        document.documentElement.classList.remove('modal-open');
     }
 
     function closeModal() {

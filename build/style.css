@@ -7672,6 +7672,10 @@ nav {
   transition: box-shadow 0.3s ease;
   backdrop-filter: blur(10px);
 }
+.modal-open nav {
+  position: fixed;
+  top: 0;
+}
 nav.scrolled {
   box-shadow: 0 8px 24px rgba(28, 35, 51, 0.28);
 }
@@ -8157,6 +8161,55 @@ header {
   color: var(--color-text-muted);
   line-height: 1.65;
 }
+.row article .description.is-collapsible {
+  position: relative;
+  overflow: hidden;
+}
+.row article .description.is-clamped {
+  max-height: var(--desc-clamp);
+}
+.row article .description.is-collapsible.is-clamped::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4.5rem;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent,
+      var(--color-white));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row article .description.is-collapsible {
+    transition: max-height 300ms ease;
+  }
+  .desc-toggle i {
+    transition: transform 200ms ease;
+  }
+}
+.desc-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-primary-text);
+  cursor: pointer;
+}
+.desc-toggle:hover {
+  text-decoration: underline;
+}
+.desc-toggle[aria-expanded=true] i {
+  transform: rotate(180deg);
+}
 
 /* src/styles/projects.css */
 #projects {
@@ -8173,23 +8226,26 @@ header {
   margin: 50px auto 0;
   display: grid;
   grid-template-columns: 1fr;
+  --card-max: 560px;
   justify-items: center;
   gap: 2.5rem;
 }
-@media (min-width: 640px) {
+@media (min-width: 800px) {
   .projects-wrapper {
     grid-template-columns: repeat(2, 1fr);
+    --card-max: 380px;
   }
 }
-@media (min-width: 1280px) {
+@media (min-width: 1240px) {
   .projects-wrapper {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 .projects-wrapper .project {
   width: 100%;
-  max-width: 520px;
-  padding: 1.5rem;
+  --card-pad: 1.5rem;
+  max-width: var(--card-max, 100%);
+  padding: var(--card-pad);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -8216,33 +8272,43 @@ header {
 }
 .project span {
   font-size: 0.75rem;
+  line-height: 1.1875rem;
   color: var(--color-primary-text);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  margin-bottom: 0.75rem;
   background-color: #E0EFFE;
   padding: 3px 10px;
   border-radius: 99px;
 }
+.project-badges {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  --badge-height: 1.5625rem;
+  --badge-gap: 0.25rem;
+  gap: var(--badge-gap);
+  min-height: calc(2 * var(--badge-height) + var(--badge-gap));
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
 .project span.wip-badge {
   color: #92400E;
   background-color: #FEF3C7;
-  margin-top: -0.5rem;
 }
 .project-img {
-  width: 150px;
-  height: 150px;
-  object-fit: contain;
-  border-radius: 0.75rem;
-  border: 1px solid var(--color-border);
+  width: calc(100% + 2 * var(--card-pad));
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 1.25rem;
   background-color: var(--color-bg);
-  padding: 0.5rem;
-  margin: 0.5rem 0 1rem;
+  border-bottom: 1px solid var(--color-border);
   transition: transform 0.3s ease;
 }
 .projects-wrapper .project:hover .project-img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 .project h3 {
   font-size: 1.1rem;
@@ -8290,6 +8356,21 @@ header {
 }
 .project a:focus:not(:focus-visible) {
   outline: none;
+}
+.project p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.project-see-more {
+  margin-top: auto;
+}
+@media (max-width: 799px) {
+  .project-img {
+    aspect-ratio: 5 / 2;
+    object-position: top center;
+  }
 }
 
 /* src/styles/footer.css */
@@ -8373,14 +8454,19 @@ footer {
   height: 260px;
   border-radius: 1rem;
   object-fit: contain;
-  background-color: #f9fafb;
-  padding: 1rem;
+  background-color: var(--color-bg);
 }
 .modal-project-info h2 {
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--color-dark);
   margin-bottom: 0.5rem;
+}
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
 }
 .modal-tech {
   display: inline-block;
@@ -8389,7 +8475,6 @@ footer {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  margin-bottom: 1.5rem;
   padding: 0.5rem 1rem;
   background-color: rgba(59, 130, 196, 0.1);
   border-radius: 0.5rem;
@@ -8401,7 +8486,6 @@ footer {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  margin: 0 0 1.5rem 0.75rem;
   padding: 0.5rem 1rem;
   background-color: #FEF3C7;
   border-radius: 0.5rem;
@@ -8474,7 +8558,12 @@ footer {
   background-color: var(--color-primary-text);
   color: var(--color-white);
 }
-@media (max-width: 767px) {
+@media (max-width: 639px) {
+  .modal-project-img {
+    height: 180px;
+  }
+}
+@media (max-width: 1279px) {
   .modal-body {
     grid-template-columns: 1fr;
     gap: 1.5rem;
@@ -8482,7 +8571,9 @@ footer {
   }
   .modal-project-img {
     order: 1;
-    height: 180px;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 300px;
   }
   .modal-content {
     min-height: 0;
@@ -8498,19 +8589,45 @@ footer {
     right: 1rem;
   }
 }
+@media (min-width: 1280px) {
+  .modal-content {
+    max-width: 1100px;
+  }
+  .modal-body {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding: 2.5rem;
+  }
+  .modal-project-img {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 460px;
+  }
+}
 
 /* src/styles/responsive.css */
+.experience-wrapper {
+  --desc-clamp: 190px;
+}
 @media (max-width: 639px) {
   .navbar {
     width: 100%;
     gap: 0.5rem;
     padding: 0 0.75rem;
   }
+  .header-wrapper,
+  .experience-wrapper,
+  .projects-wrapper {
+    width: 92%;
+  }
   .nav-links {
     gap: 0.25rem;
   }
   .theme-toggle {
     margin-left: 0.25rem;
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
   }
   .nav-item {
     padding: 0.3rem 0.6rem;
@@ -8582,12 +8699,7 @@ footer {
     max-width: 100%;
   }
   .projects-wrapper .project {
-    max-width: 100%;
-    padding: 1rem;
-  }
-  .project-img {
-    width: 100px;
-    height: 100px;
+    --card-pad: 1rem;
   }
   .project-see-more {
     padding: 0.65rem 1rem;
@@ -8619,24 +8731,52 @@ footer {
     font-size: 2rem;
   }
   .header-wrapper {
-    flex-direction: row;
     max-width: 90%;
     padding: 3rem 0;
-    gap: 3rem;
+    gap: 2.5rem;
   }
   .about {
-    flex: 1;
+    width: 100%;
+    max-width: 68ch;
     text-align: left;
+  }
+  .about-lead {
+    max-width: none;
   }
 }
 @media (min-width: 1024px) {
-  .header-wrapper {
-    flex-direction: row;
-    justify-content: space-around;
-    padding: 4rem 2rem;
+  .experience-wrapper {
+    --desc-clamp: 140px;
+  }
+  .navbar {
+    width: 86%;
   }
   .header-wrapper {
-    gap: 5rem;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 0;
+    gap: 3rem;
+  }
+  .about {
+    max-width: none;
+    flex: 1;
+    max-width: 72ch;
+    text-align: left;
+  }
+  .header-wrapper .profile-card {
+    max-width: 400px;
+  }
+  @media (max-width: 1279px) {
+    .header-wrapper {
+      gap: 2rem;
+    }
+    .header-wrapper .profile-card {
+      max-width: 320px;
+    }
+  }
+  .about-lead {
+    max-width: none;
   }
   .experience-wrapper .center-line {
     left: 50%;
@@ -8647,7 +8787,7 @@ footer {
     margin: 0;
   }
   .experience-wrapper .row + .row {
-    margin-top: -50px;
+    margin-top: -30px;
   }
   .experience-wrapper .row article {
     width: calc(50% - 90px);
@@ -8660,23 +8800,34 @@ footer {
     left: -113px;
   }
 }
+@media (min-width: 1380px) {
+  .navbar {
+    width: 80%;
+  }
+}
 @media (min-width: 1440px) {
   .header-wrapper {
-    max-width: 60%;
+    max-width: 85%;
   }
   .experience-wrapper {
     max-width: 85%;
   }
   .projects-wrapper {
-    max-width: 85%;
+    max-width: min(85%, 1140px);
   }
 }
 @media (min-width: 640px) {
   .nav-links span {
     display: block;
   }
+  .navbar {
+    padding: 0;
+  }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
+  .experience-wrapper {
+    --desc-clamp: 130px;
+  }
   .navbar {
     width: 92%;
   }

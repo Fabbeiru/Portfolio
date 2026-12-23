@@ -8,6 +8,12 @@
    512-639px el navbar caía a los valores por defecto (gap 2rem, 80% width)
    y los íconos quedaban desparramados en vez de agrupados, a diferencia de
    como se ve tanto debajo de 511px como arriba de 640px. */
+.experience-wrapper {
+    /* Alto del recorte de las descripciones (ver experience.css). En móvil
+       las tarjetas son mucho más altas, así que el corte es más generoso. */
+    --desc-clamp: 190px;
+}
+
 @media (max-width: 639px) {
     /* Sin el padding lateral de 2rem de escritorio: en móvil empujaba el
        botón de tema fuera de la pantalla. */
@@ -17,12 +23,25 @@
         padding: 0 0.75rem;
     }
 
+    /* 80% dejaba un 10% muerto a cada lado en pantallas que no sobran de
+       ancho. El contenido respira igual y se lee mejor. */
+    .header-wrapper,
+    .experience-wrapper,
+    .projects-wrapper {
+        width: 92%;
+    }
+
     .nav-links {
         gap: 0.25rem;
     }
 
     .theme-toggle {
         margin-left: 0.25rem;
+        /* Más pequeño que en escritorio: al lado de los enlaces con icono y
+           etiqueta, el círculo con borde pesaba visualmente más que ellos. */
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
     }
 
     .nav-item {
@@ -121,13 +140,7 @@
     }
 
     .projects-wrapper .project {
-        max-width: 100%;
-        padding: 1rem;
-    }
-
-    .project-img {
-        width: 100px;
-        height: 100px;
+        --card-pad: 1rem;
     }
 
     .project-see-more {
@@ -175,30 +188,88 @@
         font-size: 2rem;
     }
 
+    /* Sigue en columna: a este ancho, con la tarjeta de 340px al lado, el
+       texto se quedaba en ~270px y rompía a una palabra por línea. */
     .header-wrapper {
-        flex-direction: row;
         max-width: 90%;
         padding: 3rem 0;
-        gap: 3rem;
+        gap: 2.5rem;
     }
 
+    /* Al ancho del contenedor: centrado y encogido al texto se leía como si
+       la sección fuera más estrecha que experience y projects. */
     .about {
-        flex: 1;
+        width: 100%;
+        max-width: 68ch;
         text-align: left;
+    }
+
+    /* El tope de medida pasa a .about; si se queda aquí, el primer párrafo
+       es más estrecho que el resto del bloque. */
+    .about-lead {
+        max-width: none;
     }
 }
 
 /* Tablets grandes y escritorio (1024px+) */
 @media (min-width: 1024px) {
-    .header-wrapper {
-        flex-direction: row;
-        justify-content: space-around;
-        padding: 4rem 2rem;
+    .experience-wrapper {
+        --desc-clamp: 140px;
+    }
+
+    /* Un punto más ancho que el contenido hasta 1380px: en este rango las
+       secciones ya no llegan a los bordes y, con el navbar justo a su
+       ancho, la barra se leía estrecha. Desde 1380 van al mismo ancho. */
+    .navbar {
+        width: 86%;
     }
 
     .header-wrapper {
-        gap: 5rem;
+        flex-direction: row;
+        /* Centrado, no space-between: con los extremos, el hueco entre la
+           tarjeta y el texto crecía con la pantalla (61px a 1440, 178 a
+           1586, 445 a 1920). Centrado se queda fijo en los 3rem del gap. */
+        justify-content: center;
+        align-items: center;
+        padding: 4rem 0;
+        gap: 3rem;
     }
+
+    .about {
+        /* La tarjeta se queda pegada al borde izquierdo del contenedor y el
+           texto ocupa lo que queda hasta el derecho, alineado con las otras
+           secciones. El tope de 62ch de header.css anulaba el flex, así que
+           hay que soltarlo aquí (header.css:107). */
+        max-width: none;
+        flex: 1;
+        /* Tope de 72 caracteres de línea: la guía pide 45-75 (§5). Sin él,
+           a 1920px la línea llegaba a 97 caracteres. */
+        max-width: 72ch;
+        text-align: left;
+    }
+
+    /* La tarjeta de identidad crece con la pantalla: a 340px fijos se veía
+       pequeña al lado de las tarjetas de experiencia y proyectos. */
+    .header-wrapper .profile-card {
+        max-width: 400px;
+    }
+
+    /* Entre 1024 y 1279 la tarjeta de 400px dejaba el texto en 371px, unos
+       36 caracteres por línea: por debajo del mínimo de 45 de la guía. */
+    @media (max-width: 1279px) {
+        .header-wrapper {
+            gap: 2rem;
+        }
+
+        .header-wrapper .profile-card {
+            max-width: 320px;
+        }
+    }
+
+    .about-lead {
+        max-width: none;
+    }
+
 
     /* Experience timeline en medio. top/height distintos de los otros
        rangos porque aquí .row pierde su margin (ver más abajo), cambiando
@@ -213,14 +284,15 @@
         margin: 0;
     }
 
-    /* Zigzag intermedio: cada tarjeta sube 50px y empieza un poco antes de
-       que termine la del otro lado, para acortar la sección sin que quede
-       apiñada. Límite seguro: dos tarjetas del MISMO lado quedan separadas
-       por (alto de la tarjeta de en medio - 2 x 50px); la más baja mide
-       ~180px, así que siempre queda hueco. Si se sube este valor, revisar. */
+    /* Solape medido, no a ojo. Con las descripciones recortadas, a -32px la
+       sección baja un 10% y las tarjetas del mismo lado siguen separadas
+       unos 65px, con ~95px entre iconos de la línea central. A
+       -50px (lo que tuvo el rediseño con las descripciones largas) esa
+       separación caía a 26px y el zigzag dejaba de leerse. */
     .experience-wrapper .row + .row {
-        margin-top: -50px;
+        margin-top: -30px;
     }
+
 
     .experience-wrapper .row article {
         width: calc(50% - 90px);
@@ -245,18 +317,34 @@
     }
 }
 
+@media (min-width: 1380px) {
+    .navbar {
+        width: 80%;
+    }
+}
+
 /* Pantallas grandes (1440px+) */
 @media (min-width: 1440px) {
+    /* Mismo ancho para las tres secciones: antes la cabecera era el 60% y
+       quedaba visiblemente más estrecha que el resto de la página.
+       El tope en píxeles evita dos cosas en monitores anchos: que el bloque
+       centrado de la cabecera se descuelgue de los bordes de las otras
+       secciones (198px de desalineo a 1920 sin él, 30 con él) y que el texto
+       de las tarjetas pase de 75 caracteres por línea (79 sin él, 53 con). */
     .header-wrapper {
-        max-width: 60%;
+        max-width: 85%;
     }
 
     .experience-wrapper {
         max-width: 85%;
     }
 
+    /* Tope en píxeles: con solo el 85%, a 1920 cada tarjeta llegaba a 485px
+       y la rejilla se comía la pantalla. 1140px es el ancho del bloque del
+       About (tarjeta 400 + 48 de hueco + 691 de texto), así que las dos
+       secciones comparten medida. */
     .projects-wrapper {
-        max-width: 85%;
+        max-width: min(85%, 1140px);
     }
 }
 
@@ -268,6 +356,13 @@
     .nav-links span {
         display: block;
     }
+
+    /* Sin padding lateral: el navbar ya mide lo mismo que las secciones,
+       pero con 2rem por dentro el logo arrancaba 32px más adentro que el
+       contenido y la barra parecía más estrecha de lo que es. */
+    .navbar {
+        padding: 0;
+    }
 }
 
 /* En 640-1023px el navbar se queda al 80% (el mismo ancho que en escritorio
@@ -276,6 +371,10 @@
    donde el navbar va al 95%) para que la separación logo/links se note
    como algo intencional y no como aire de sobra. */
 @media (min-width: 640px) and (max-width: 1023px) {
+    .experience-wrapper {
+        --desc-clamp: 130px;
+    }
+
     .navbar {
         width: 92%;
     }

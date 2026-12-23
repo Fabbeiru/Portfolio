@@ -153,3 +153,57 @@
     color: var(--color-text-muted);
     line-height: 1.65;
 }
+
+/* Tarjetas plegables: si la descripción se pasa del alto permitido, JS le
+   añade .is-collapsible + .is-clamped y un botón. El recorte lo pone JS, no
+   el CSS: sin JavaScript la tarjeta se ve entera y no se pierde contenido.
+   El alto del recorte (--desc-clamp) cambia por tamaño de pantalla, ver
+   responsive.css. */
+.row article .description.is-collapsible {
+    position: relative;
+    overflow: hidden;
+}
+.row article .description.is-clamped {
+    max-height: var(--desc-clamp);
+}
+/* Degradado de desvanecido sobre el corte. Usa --color-white, que es el
+   fondo de la tarjeta y lo redefine el tema oscuro, así que vale para los
+   dos sin duplicar la regla. */
+.row article .description.is-collapsible.is-clamped::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4.5rem;
+    background: linear-gradient(to bottom, transparent, var(--color-white));
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .row article .description.is-collapsible {
+        transition: max-height 300ms ease;
+    }
+    .desc-toggle i {
+        transition: transform 200ms ease;
+    }
+}
+.desc-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+    padding: 0.3rem 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-primary-text);
+    cursor: pointer;
+}
+.desc-toggle:hover {
+    text-decoration: underline;
+}
+.desc-toggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}

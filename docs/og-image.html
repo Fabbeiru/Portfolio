@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8">
+<!-- Fuente de assets/og-image.png (la vista previa al compartir el enlace).
+     Para regenerarla: servir el repo y hacer una captura del #og a 1200x630,
+     por ejemplo con Playwright:
+       page = await browser.newPage({viewport:{width:1200,height:630}})
+       await page.goto('http://localhost:8080/docs/og-image.html')
+       await page.locator('#og').screenshot({path:'assets/og-image.png'})
+     Las medidas 1200x630 son las que piden LinkedIn, WhatsApp y X. -->
+<style>
+  @font-face { font-family:'Nunito'; src:url('../build/fonts/nunito-latin-800-normal.woff2') format('woff2'); font-weight:800; }
+  html,body{margin:0}
+  #og{width:1200px;height:630px;background:linear-gradient(135deg,#1C2333 0%,#23304d 55%,#2C5F94 100%);
+      display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-sizing:border-box;
+      font-family:'Nunito',system-ui,sans-serif;color:#fff;position:relative;overflow:hidden}
+  .logo{position:absolute;top:56px;right:84px;width:132px;height:132px;border-radius:50%;
+        box-shadow:0 10px 36px rgba(0,0,0,.35)}
+  h1{font-size:76px;font-weight:800;margin:0 0 14px;letter-spacing:-1px}
+  h2{font-size:38px;font-weight:800;margin:0 0 34px;color:#8FC4F5}
+  p{font-size:28px;margin:0;color:#C7D6E8;max-width:860px;line-height:1.45}
+  .url{position:absolute;bottom:52px;left:90px;font-size:24px;color:#8FC4F5;letter-spacing:.5px}
+  .bar{width:120px;height:8px;background:#3B82C4;border-radius:99px;margin-bottom:34px}
+</style>
+<div id="og">
+  <img class="logo" src="../assets/myLogo.png">
+  <div class="bar"></div>
+  <h1>Fabián Beirutti</h1>
+  <h2>Software Engineer · Backend &amp; Integrations</h2>
+  <p>Java, Spring Boot and REST APIs. Enterprise backend by day, my own platform and apps by night.</p>
+  <div class="url">fabbeiru.github.io/Portfolio</div>
+</div>
